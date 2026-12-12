@@ -9,7 +9,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // Only the PostHog relay runs code; every other path is served straight from assets.
-    "run_worker_first": ["/rly", "/rly/*"]
+    // Only forecasts and the PostHog relay run code; every other path is served straight from assets.
+    "run_worker_first": ["/forecast.json", "/rly", "/rly/*"]
   }
 }

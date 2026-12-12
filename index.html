@@ -632,8 +632,7 @@
       position: absolute; z-index: 3; left: var(--gut); bottom: 1.5rem;
       display: grid; gap: 0.1rem; font-size: 0.82rem; font-weight: 500; line-height: 1.5;
     }
-    .legend li { display: flex; align-items: center; gap: 0.45rem; }
-    .legend__sw { width: 0.68rem; height: 0.68rem; border-radius: 50%; background: var(--h); }
+    .legend a { color: inherit; }
 
     .chip {
       display: inline-flex; align-items: center; gap: 0.4rem;
@@ -1137,15 +1136,26 @@
 
     /* 10 Contact */
     .contact { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); isolation: isolate; overflow: hidden; }
-    .contact::after {
-      content: ""; position: absolute; z-index: -1; right: 9%; bottom: 0;
-      width: clamp(10rem, 22vw, 20rem); aspect-ratio: 1; border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 0 clamp(14px, 2vw, 26px) rgba(255, 182, 92, 0.16), 0 0 0 clamp(34px, 5vw, 64px) rgba(255, 182, 92, 0.08), 0 0 140px 50px rgba(255, 138, 101, 0.3);
-      transform: translateY(calc(98% - var(--dawn) * 50%));
-      opacity: calc(0.2 + var(--dawn) * 0.8);
+    .fold { padding-block: 0; border-top: 1px solid var(--hair); }
+    .fold > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; font: 600 clamp(1.25rem,2.3vw,2rem)/1.2 var(--font); }
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold > summary::after { content: "+"; margin-left: 1rem; }
+    .fold[open] > summary::after { content: "−"; }
+    .fold[open] { padding-bottom: 3rem; }
+    .contact { background: linear-gradient(#f3a486, #ffdaa0 25rem, var(--moon) 48rem); color: var(--night); }
+    .contact .sh { padding: 0; width: 46%; min-height: clamp(22rem,32vw,36rem); }
+    .contact .sh__code, .contact .sh__code span, .contact .sh__h { color: inherit; }
+    .contact .sh__h { font-size: clamp(3rem,6vw,7rem); max-width: 11ch; line-height: .95; }
+    .daybreak__question { font: 500 clamp(1.3rem,2.2vw,2rem)/1.2 var(--font); margin: 1.25rem 0; }
+    .sunrise { position: absolute; top: 1rem; right: 1%; width: 54%; height: clamp(25rem,40vw,45rem); z-index: -1; }
+    .contact .contact__mail { color: var(--night); font-size: clamp(1.4rem,4vw,3.7rem); }
+    .contact .door { color: var(--moon); }
+    .contact .contact__links a { color: var(--night); background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+    .contact .contact__links a:hover { color: var(--moon); background: var(--night); }
+    @media(max-width:820px) {
+      .contact .sh { width: 100%; margin: 0; min-height: 0; }
+      .sunrise { position: relative; display: block; width: 100%; height: 76vw; top: auto; right: auto; }
     }
-    .contact__lead { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); color: var(--moon-soft); margin-bottom: 0.6rem; }
     .doors {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem;
       margin-top: clamp(2rem, 4vw, 3rem); max-width: 68rem;
@@ -1200,7 +1210,13 @@
     }
     .hudsec.on { opacity: 1; transform: none; }
 
-    /* Smaller laptops: keep the card off Christchurch */
+    /* Reserve space for the southern pins above the forecast and beside the city card. */
+    @media (min-width: 821px) and (max-width: 1099px) {
+      .hero { min-height: 760px; }
+    }
+    @media (min-width: 1100px) {
+      .hero { min-height: 720px; }
+    }
     @media (min-width: 821px) and (max-width: 1400px) {
       .cards { width: 30vw; }
       .card { padding: 0.8rem 1rem 0.85rem; }
@@ -1226,7 +1242,7 @@
       .metric-bar__track { grid-column: 1 / -1; grid-row: 2; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .doors { grid-template-columns: 1fr; }
-      .bar__nav, .bar__cmd { display: none; }
+      .bar__nav, .bar__cmd kbd { display: none; }
       .bar { justify-content: space-between; }
     }
     @media (max-width: 820px) {
@@ -1267,14 +1283,11 @@
   <header class="bar" data-bar>
     <a class="bar__mark" href="#top" aria-label="Peter Mangin, back to top">PM</a>
     <nav class="bar__nav" aria-label="Sections">
-      <a href="#innovisory">What I do</a>
-      <a href="#proof">Proof</a>
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#stage">Rooms</a>
-      <a href="#code">Code</a>
-      <a href="#lineage">GEO</a>
-      <a href="#faq">FAQ</a>
+      <a href="#innovisory">Work</a>
+      <a href="#proof">Evidence</a>
+      <a href="#stage">Classroom</a>
+      <a href="#code">After Hours</a>
+      <a href="#about">Story</a>
     </nav>
     <button type="button" class="bar__cmd" data-cmd-open aria-label="Open quick navigation and entity command bar"><span>Explore</span><kbd>⌘K</kbd></button>
     <a class="bar__cta" href="#contact">Contact</a>
@@ -1288,7 +1301,7 @@
       <div class="intro">
         <p class="intro__hud mono">
           <span data-coord>36.85°S 174.76°E</span>
-          <span>Signal over Aotearoa</span>
+          <span>01 · Aotearoa</span>
         </p>
         <h1 id="name" class="name" data-name>
           <span class="sr">Peter Mangin</span>
@@ -1373,13 +1386,12 @@
           </article>
         </div>
 
-        <ul class="legend mono" aria-label="Colour key">
-          <li data-hue="verm"><span class="legend__sw"></span>Advisory &amp; Exec</li>
-          <li data-hue="sun"><span class="legend__sw"></span>Stage &amp; Courses</li>
-          <li data-hue="cyan"><span class="legend__sw"></span>Code &amp; Agents</li>
-          <li data-hue="coral"><span class="legend__sw"></span>Writing &amp; Policy</li>
-          <li data-hue="paper"><span class="legend__sw"></span>Career arc</li>
-        </ul>
+        <div class="legend mono">
+          <span data-almanac></span>
+          <span data-weather hidden></span>
+          <span data-credit hidden>Forecast adapted from <a href="https://api.met.no/">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+        </div>
+
       </section>
     </section>
 
@@ -1411,10 +1423,9 @@
       </div>
     </section>
 
-    <!-- ── 01 / FULL-BLEED VERMILION BAND: AI INNOVISORY ───────────── -->
-    <section class="sec innovisory" id="innovisory" data-sec="01 / AI Innovisory" data-hue="verm">
+    <section class="sec innovisory" id="innovisory" data-sec="02 / The Work" data-hue="verm">
       <header class="sh">
-        <p class="sh__code mono"><span>01</span> Principal, AI Enablement</p>
+        <p class="sh__code mono"><span>02</span> The Work</p>
         <h2 class="innovisory__word">AI Innovisory</h2>
       </header>
       <div class="innovisory__grid">
@@ -1438,168 +1449,8 @@
         </p>
       </div>
     </section>
-
-    <!-- ── 02 / PROOF & THE 5-RUNG LADDER ──────────────────────────── -->
-    <section class="sec" id="proof" data-sec="02 / Proof" data-hue="cyan">
-      <header class="sh">
-        <p class="sh__code mono"><span>02</span> Proof</p>
-        <h2 class="sh__h">Measured gains &amp; the Adoption Ladder</h2>
-      </header>
-
-      <div class="proof__top">
-        <p class="proof__lead">Teams typically recover 2 to 5 hours per person weekly within the first month. Self-reported task-level estimates from NZ workshop and advisory participants show where friction drops fastest.</p>
-        <div class="proof__jump">
-          <span>2–5 HRS/WK</span>
-          <span class="proof__arrow" aria-hidden="true"></span>
-          <span class="odo proof__big" data-odo="82" data-suffix="%">82%</span>
-        </div>
-      </div>
-
-      <div class="bars-grid">
-        <div class="metric-bar">
-          <span class="metric-bar__name">Compliance &amp; Policy</span>
-          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:82%"></div></div>
-          <span class="metric-bar__val">82%</span>
-        </div>
-        <div class="metric-bar">
-          <span class="metric-bar__name">Information Retrieval</span>
-          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:78%"></div></div>
-          <span class="metric-bar__val">78%</span>
-        </div>
-        <div class="metric-bar">
-          <span class="metric-bar__name">Research &amp; Synthesis</span>
-          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:68%"></div></div>
-          <span class="metric-bar__val">68%</span>
-        </div>
-        <div class="metric-bar">
-          <span class="metric-bar__name">Audience Testing</span>
-          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:68%"></div></div>
-          <span class="metric-bar__val">68%</span>
-        </div>
-      </div>
-      <p class="proof__cite mono">Source: self-reported task-level estimates from AI Innovisory workshop and advisory participants, 2023–2026. Not an independent study.</p>
-
-      <ol class="rungs-cards" aria-label="The 5-Rung AI Adoption Ladder">
-        <li>
-          <button type="button" class="rung-card is-active" aria-pressed="true">
-            <span class="rung-card__num">Rung 01</span>
-            <span class="rung-card__title">Shadow Experimentation</span>
-            <span class="rung-card__desc">Staff paste data into free consumer tools privately; wins stay siloed and IPP3A risk goes unmapped.</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="rung-card" aria-pressed="false">
-            <span class="rung-card__num">Rung 02</span>
-            <span class="rung-card__title">Guided Capability</span>
-            <span class="rung-card__desc">Safe enterprise platforms paired with hands-on role training and clear 4-principle data hygiene.</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="rung-card" aria-pressed="false">
-            <span class="rung-card__num">Rung 03</span>
-            <span class="rung-card__title">Shared Workflows</span>
-            <span class="rung-card__desc">Standardised team prompts, base skills, and six-level NZ data classification woven into daily ops.</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="rung-card" aria-pressed="false">
-            <span class="rung-card__num">Rung 04</span>
-            <span class="rung-card__title">Process Automation</span>
-            <span class="rung-card__desc">High-friction multi-step tasks automated end-to-end, unlocking 60–80% operational time recovery.</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="rung-card" aria-pressed="false">
-            <span class="rung-card__num">Rung 05</span>
-            <span class="rung-card__title">Governed Agentic Scale</span>
-            <span class="rung-card__desc">Spec-driven agents, Māori Data Sovereignty alignment, calibration tracking, and revenue impact.</span>
-          </button>
-        </li>
-      </ol>
-
-      <aside class="rung-diag" aria-live="polite" data-rung-diag>
-        <div class="rung-diag__col">
-          <span class="rung-diag__k" data-rd-stage>Rung 01 · Monday-Morning Reality</span>
-          <p class="rung-diag__v" data-rd-real><strong>Siloed pockets:</strong> individuals paste work into consumer tabs privately. Gains stay personal and undocumented.</p>
-        </div>
-        <div class="rung-diag__col">
-          <span class="rung-diag__k">NZ Governance &amp; IPP3A Posture</span>
-          <p class="rung-diag__v" data-rd-gov>Unmapped shadow AI exposure under the Privacy Act 2020 and IPP3A indirect-collection rules.</p>
-        </div>
-        <div class="rung-diag__col">
-          <span class="rung-diag__k">Move to Reach the Next Rung</span>
-          <p class="rung-diag__v" data-rd-next>Stand up safe enterprise workspaces paired with a four-principle data hygiene baseline and role training.</p>
-        </div>
-        <a class="rung-diag__cta" data-rd-cta href="mailto:hello@aiinnovisory.com?subject=Moving%20from%20Rung%2001%20to%20Rung%2002">Talk about moving from Rung 01 → Rung 02 →</a>
-      </aside>
-    </section>
-
-    <!-- ── MOON BAND: CLIENT VOICE ─────────────────────────────────── -->
-    <section class="moonband" aria-label="What clients say">
-      <figure class="moonband__fig">
-        <span class="moonband__mark" aria-hidden="true">“</span>
-        <blockquote>
-          <p>Peter is fantastic … We had Peter in for a one-day workshop, and it’s fair to say minds were blown (in the best possible way). … Importantly, Peter is completely independent and technology-neutral — no sales pitch, just clear, practical insight.</p>
-        </blockquote>
-        <figcaption><strong>James Lee</strong><span>CEO, FIX Eyewear &amp; MD, Beautyspot</span></figcaption>
-      </figure>
-      <p class="moonband__cta"><a class="btn btn--ink" href="#contact">Start a conversation</a></p>
-      <p class="moonband__where"><strong>On-site across Aotearoa</strong> Auckland · Wellington · Christchurch · Queenstown</p>
-    </section>
-
-    <!-- ── 03 / THE ARC ────────────────────────────────────────────── -->
-    <section class="sec" id="about" data-sec="03 / The Arc" data-hue="paper">
-      <header class="sh">
-        <p class="sh__code mono"><span>03</span> The Arc</p>
-        <h2 class="sh__h">Boardroom fluency meets midnight code</h2>
-      </header>
-
-      <div class="about__grid">
-        <div class="about__copy">
-          <p class="about__lead" id="about-lead">Most AI commentary comes from people who either haven’t sat at an executive table or haven’t written code. My career lives directly on the seam between the two.</p>
-          <p>I started in IT in 1994 and spent two decades running technology for agencies: IT Manager at FCB, eight years as CIO of <strong>Saatchi &amp; Saatchi</strong>, then country technology lead for Publicis Groupe. From 2015 to 2018 I led technology and data at <strong>realestate.co.nz</strong> as its Chief Operating Officer, then set the technology strategy for <strong>Wealthpoint</strong> as a founding member of its leadership team.</p>
-          <p>In 2018, four years before ChatGPT arrived, I was writing convolutional neural networks in Python from scratch to understand where models hold up and where they fail.</p>
-          <p>In 2023 I founded <strong>AI Innovisory</strong> in Auckland, an independent, vendor-neutral practice that has now trained and advised over 400 New Zealand organisations. Until late 2024 I was also on contract as Chief Product &amp; AI Officer at <strong>Pure SEO</strong>. Alongside the practice I developed and teach the <strong>NZ Marketing Association’s</strong> two flagship AI courses, sit on its AI, Measurement, Privacy &amp; Data thought leadership group, and ship open agent frameworks and geospatial visualisers on GitHub.</p>
-        </div>
-
-        <ol class="route" aria-label="Career route">
-          <li class="route__stop" data-hue="paper"><span class="route__year mono">1994–05</span><span>IT support at Tonkin &amp; Taylor, then IT Manager at <strong>FCB New Zealand</strong></span></li>
-          <li class="route__stop" data-hue="paper"><span class="route__year mono">2005–14</span><span>CIO at <strong>Saatchi &amp; Saatchi</strong>, then IT Country Manager for Publicis Groupe (Re:Sources)</span></li>
-          <li class="route__stop" data-hue="verm"><span class="route__year mono">2015–18</span><span>Chief Operating Officer at <strong>realestate.co.nz</strong>, leading technology, data &amp; property market commentary</span></li>
-          <li class="route__stop" data-hue="cyan"><span class="route__year mono">2018</span><span>Built NumPy neural nets &amp; MNIST CNNs in Python, four years pre-ChatGPT</span></li>
-          <li class="route__stop" data-hue="sun"><span class="route__year mono">2018+</span><span>NZ Marketing Association: AI, Measurement, Privacy &amp; Data group · <em>AI Meets Marketing</em> &amp; <em>Advanced AI</em></span></li>
-          <li class="route__stop" data-hue="paper"><span class="route__year mono">2018–23</span><span>Infrastructure at Coretex, then Head of Technology &amp; founding leadership team at <strong>Wealthpoint</strong></span></li>
-          <li class="route__stop" data-hue="verm"><span class="route__year mono">2023</span><span>Founded <strong>AI Innovisory</strong> · Chief Product &amp; AI Officer at <strong>Pure SEO</strong> on contract to 2024</span></li>
-          <li class="route__stop" data-hue="cyan"><span class="route__year mono">2026</span><span>400+ NZ organisations enabled · Claude Code Intensive, Consequence Engine &amp; IPP3A suite</span></li>
-        </ol>
-      </div>
-
-      <ul class="stats">
-        <li class="stat" data-hue="verm">
-          <span class="stat__fig odo" data-odo="400" data-suffix="+">400+</span>
-          <span class="stat__label">NZ organisations trained &amp; advised since 2023</span>
-        </li>
-        <li class="stat" data-hue="paper">
-          <span class="stat__fig odo" data-odo="30" data-suffix="+">30+</span>
-          <span class="stat__label">years in technology, from IT support to the executive table</span>
-        </li>
-        <li class="stat" data-hue="cyan">
-          <span class="stat__fig odo" data-odo="60" data-suffix="">60</span>
-          <span class="stat__label">public repositories on GitHub (peteinakl)</span>
-        </li>
-        <li class="stat" data-hue="sun">
-          <span class="stat__fig odo" data-odo="100" data-suffix="%">100%</span>
-          <span class="stat__label">vendor-neutral — zero software commissions</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ── 04 / WORK: ARCHITECTURAL BENTO ──────────────────────────── -->
-    <section class="sec" id="work" data-sec="04 / Work" data-hue="verm">
-      <header class="sh">
-        <p class="sh__code mono"><span>04</span> Work</p>
-        <h2 class="sh__h">The work, all of it</h2>
-      </header>
+    <details class="fold sec" id="work" data-parent="innovisory">
+      <summary>Explore the full portfolio</summary>
 
       <div class="filters" role="group" aria-label="Filter the work">
         <button type="button" data-f="all" aria-pressed="true">All of it</button>
@@ -1701,13 +1552,119 @@
           </div>
         </li>
       </ul>
+    </details>
+
+    <section class="sec" id="proof" data-sec="03 / The Evidence" data-hue="cyan">
+      <header class="sh">
+        <p class="sh__code mono"><span>03</span> The Evidence</p>
+        <h2 class="sh__h">Measured gains &amp; the Adoption Ladder</h2>
+      </header>
+
+      <div class="proof__top">
+        <p class="proof__lead">Teams typically recover 2 to 5 hours per person weekly within the first month. Self-reported task-level estimates from NZ workshop and advisory participants show where friction drops fastest.</p>
+        <div class="proof__jump">
+          <span>2–5 HRS/WK</span>
+          <span class="proof__arrow" aria-hidden="true"></span>
+          <span class="odo proof__big" data-odo="82" data-suffix="%">82%</span>
+        </div>
+      </div>
+
+      <div class="bars-grid">
+        <div class="metric-bar">
+          <span class="metric-bar__name">Compliance &amp; Policy</span>
+          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:82%"></div></div>
+          <span class="metric-bar__val">82%</span>
+        </div>
+        <div class="metric-bar">
+          <span class="metric-bar__name">Information Retrieval</span>
+          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:78%"></div></div>
+          <span class="metric-bar__val">78%</span>
+        </div>
+        <div class="metric-bar">
+          <span class="metric-bar__name">Research &amp; Synthesis</span>
+          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:68%"></div></div>
+          <span class="metric-bar__val">68%</span>
+        </div>
+        <div class="metric-bar">
+          <span class="metric-bar__name">Audience Testing</span>
+          <div class="metric-bar__track"><div class="metric-bar__fill" style="width:68%"></div></div>
+          <span class="metric-bar__val">68%</span>
+        </div>
+      </div>
+      <p class="proof__cite mono">Source: self-reported task-level estimates from AI Innovisory workshop and advisory participants, 2023–2026. Not an independent study.</p>
+
+      <ol class="rungs-cards" aria-label="The 5-Rung AI Adoption Ladder">
+        <li>
+          <button type="button" class="rung-card is-active" aria-pressed="true">
+            <span class="rung-card__num">Rung 01</span>
+            <span class="rung-card__title">Shadow Experimentation</span>
+            <span class="rung-card__desc">Staff paste data into free consumer tools privately; wins stay siloed and IPP3A risk goes unmapped.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rung-card" aria-pressed="false">
+            <span class="rung-card__num">Rung 02</span>
+            <span class="rung-card__title">Guided Capability</span>
+            <span class="rung-card__desc">Safe enterprise platforms paired with hands-on role training and clear 4-principle data hygiene.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rung-card" aria-pressed="false">
+            <span class="rung-card__num">Rung 03</span>
+            <span class="rung-card__title">Shared Workflows</span>
+            <span class="rung-card__desc">Standardised team prompts, base skills, and six-level NZ data classification woven into daily ops.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rung-card" aria-pressed="false">
+            <span class="rung-card__num">Rung 04</span>
+            <span class="rung-card__title">Process Automation</span>
+            <span class="rung-card__desc">High-friction multi-step tasks automated end-to-end, unlocking 60–80% operational time recovery.</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rung-card" aria-pressed="false">
+            <span class="rung-card__num">Rung 05</span>
+            <span class="rung-card__title">Governed Agentic Scale</span>
+            <span class="rung-card__desc">Spec-driven agents, Māori Data Sovereignty alignment, calibration tracking, and revenue impact.</span>
+          </button>
+        </li>
+      </ol>
+
+      <aside class="rung-diag" aria-live="polite" data-rung-diag>
+        <div class="rung-diag__col">
+          <span class="rung-diag__k" data-rd-stage>Rung 01 · Monday-Morning Reality</span>
+          <p class="rung-diag__v" data-rd-real><strong>Siloed pockets:</strong> individuals paste work into consumer tabs privately. Gains stay personal and undocumented.</p>
+        </div>
+        <div class="rung-diag__col">
+          <span class="rung-diag__k">NZ Governance &amp; IPP3A Posture</span>
+          <p class="rung-diag__v" data-rd-gov>Unmapped shadow AI exposure under the Privacy Act 2020 and IPP3A indirect-collection rules.</p>
+        </div>
+        <div class="rung-diag__col">
+          <span class="rung-diag__k">Move to Reach the Next Rung</span>
+          <p class="rung-diag__v" data-rd-next>Stand up safe enterprise workspaces paired with a four-principle data hygiene baseline and role training.</p>
+        </div>
+        <a class="rung-diag__cta" data-rd-cta href="mailto:hello@aiinnovisory.com?subject=Moving%20from%20Rung%2001%20to%20Rung%2002">Talk about moving from Rung 01 → Rung 02 →</a>
+      </aside>
     </section>
 
-    <!-- ── 05 / FULL-BLEED SOLAR BAND: STAGE & EDUCATION ───────────── -->
-    <section class="sec stage" id="stage" data-sec="05 / Rooms" data-hue="sun">
+    <!-- ── MOON BAND: CLIENT VOICE ─────────────────────────────────── -->
+    <section data-parent="proof" class="moonband" aria-label="What clients say">
+      <figure class="moonband__fig">
+        <span class="moonband__mark" aria-hidden="true">“</span>
+        <blockquote>
+          <p>Peter is fantastic … We had Peter in for a one-day workshop, and it’s fair to say minds were blown (in the best possible way). … Importantly, Peter is completely independent and technology-neutral — no sales pitch, just clear, practical insight.</p>
+        </blockquote>
+        <figcaption><strong>James Lee</strong><span>CEO, FIX Eyewear &amp; MD, Beautyspot</span></figcaption>
+      </figure>
+      <p class="moonband__cta"><a class="btn btn--ink" href="#contact">Start a conversation</a></p>
+      <p class="moonband__where"><strong>On-site across Aotearoa</strong> Auckland · Wellington · Christchurch · Queenstown</p>
+    </section>
+
+    <section class="sec stage" id="stage" data-sec="04 / The Classroom" data-hue="sun">
       <header class="sh">
-        <p class="sh__code mono"><span>05</span> Stage &amp; Courses</p>
-        <h2 class="sh__h">Rooms &amp; Curricula</h2>
+        <p class="sh__code mono"><span>04</span> The Classroom</p>
+        <h2 class="sh__h">Workshops, courses &amp; speaking</h2>
       </header>
 
       <p class="stage__statement">I brief executive teams, boards, and marketers across banking, government, agencies, and enterprise. More than 1,000 people have been through my workshops.</p>
@@ -1741,10 +1698,9 @@
       </ol>
     </section>
 
-    <!-- ── 06 / CODE & WRITING ─────────────────────────────────────── -->
-    <section class="sec" id="code" data-sec="06 / Code & Writing" data-hue="cyan">
+    <section class="sec" id="code" data-sec="05 / After Hours" data-hue="cyan">
       <header class="sh">
-        <p class="sh__code mono"><span>06</span> Code &amp; Writing</p>
+        <p class="sh__code mono"><span>05</span> After Hours</p>
         <h2 class="sh__h">Open source &amp; essays</h2>
       </header>
 
@@ -1812,12 +1768,83 @@
       </div>
     </section>
 
-    <!-- ── 07 / LINEAGE & GEO ENTITY: THE MOONLIT BAND ─────────────── -->
-    <section class="sec lineage" id="lineage" data-sec="07 / Lineage & GEO" data-hue="paper">
+    <section class="sec" id="about" data-sec="06 / The Story" data-hue="paper">
       <header class="sh">
-        <p class="sh__code mono"><span>07</span> Lineage &amp; Entity</p>
-        <h2 class="sh__h">Practising what I teach</h2>
+        <p class="sh__code mono"><span>06</span> The Story</p>
+        <h2 class="sh__h">Boardroom fluency meets midnight code</h2>
       </header>
+
+      <div class="about__grid">
+        <div class="about__copy">
+          <p class="about__lead" id="about-lead">Most AI commentary comes from people who either haven’t sat at an executive table or haven’t written code. My career lives directly on the seam between the two.</p>
+          <p>I started in IT in 1994 and spent two decades running technology for agencies: IT Manager at FCB, eight years as CIO of <strong>Saatchi &amp; Saatchi</strong>, then country technology lead for Publicis Groupe. From 2015 to 2018 I led technology and data at <strong>realestate.co.nz</strong> as its Chief Operating Officer, then set the technology strategy for <strong>Wealthpoint</strong> as a founding member of its leadership team.</p>
+          <p>In 2018, four years before ChatGPT arrived, I was writing convolutional neural networks in Python from scratch to understand where models hold up and where they fail.</p>
+          <p>In 2023 I founded <strong>AI Innovisory</strong> in Auckland, an independent, vendor-neutral practice that has now trained and advised over 400 New Zealand organisations. Until late 2024 I was also on contract as Chief Product &amp; AI Officer at <strong>Pure SEO</strong>. Alongside the practice I developed and teach the <strong>NZ Marketing Association’s</strong> two flagship AI courses, sit on its AI, Measurement, Privacy &amp; Data thought leadership group, and ship open agent frameworks and geospatial visualisers on GitHub.</p>
+        </div>
+
+        <ol class="route" aria-label="Career route">
+          <li class="route__stop" data-hue="paper"><span class="route__year mono">1994–05</span><span>IT support at Tonkin &amp; Taylor, then IT Manager at <strong>FCB New Zealand</strong></span></li>
+          <li class="route__stop" data-hue="paper"><span class="route__year mono">2005–14</span><span>CIO at <strong>Saatchi &amp; Saatchi</strong>, then IT Country Manager for Publicis Groupe (Re:Sources)</span></li>
+          <li class="route__stop" data-hue="verm"><span class="route__year mono">2015–18</span><span>Chief Operating Officer at <strong>realestate.co.nz</strong>, leading technology, data &amp; property market commentary</span></li>
+          <li class="route__stop" data-hue="cyan"><span class="route__year mono">2018</span><span>Built NumPy neural nets &amp; MNIST CNNs in Python, four years pre-ChatGPT</span></li>
+          <li class="route__stop" data-hue="sun"><span class="route__year mono">2018+</span><span>NZ Marketing Association: AI, Measurement, Privacy &amp; Data group · <em>AI Meets Marketing</em> &amp; <em>Advanced AI</em></span></li>
+          <li class="route__stop" data-hue="paper"><span class="route__year mono">2018–23</span><span>Infrastructure at Coretex, then Head of Technology &amp; founding leadership team at <strong>Wealthpoint</strong></span></li>
+          <li class="route__stop" data-hue="verm"><span class="route__year mono">2023</span><span>Founded <strong>AI Innovisory</strong> · Chief Product &amp; AI Officer at <strong>Pure SEO</strong> on contract to 2024</span></li>
+          <li class="route__stop" data-hue="cyan"><span class="route__year mono">2026</span><span>400+ NZ organisations enabled · Claude Code Intensive, Consequence Engine &amp; IPP3A suite</span></li>
+        </ol>
+      </div>
+
+      <ul class="stats">
+        <li class="stat" data-hue="verm">
+          <span class="stat__fig odo" data-odo="400" data-suffix="+">400+</span>
+          <span class="stat__label">NZ organisations trained &amp; advised since 2023</span>
+        </li>
+        <li class="stat" data-hue="paper">
+          <span class="stat__fig odo" data-odo="30" data-suffix="+">30+</span>
+          <span class="stat__label">years in technology, from IT support to the executive table</span>
+        </li>
+        <li class="stat" data-hue="cyan">
+          <span class="stat__fig odo" data-odo="60" data-suffix="">60</span>
+          <span class="stat__label">public repositories on GitHub (peteinakl)</span>
+        </li>
+        <li class="stat" data-hue="sun">
+          <span class="stat__fig odo" data-odo="100" data-suffix="%">100%</span>
+          <span class="stat__label">vendor-neutral — zero software commissions</span>
+        </li>
+      </ul>
+    </section>
+    <details class="fold sec" id="faq" data-parent="about">
+      <summary>Frequently asked questions</summary>
+
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>Who is Peter Mangin?</summary>
+          <p>Peter Mangin is an Auckland-based AI strategist, educator, and open-source builder with 30+ years in technology and data leadership. Formerly Chief Operating Officer of realestate.co.nz, CIO of Saatchi &amp; Saatchi, and Chief Product &amp; AI Officer at Pure SEO (2023–24), he founded AI Innovisory in 2023 (enabling 400+ New Zealand organisations), where he is Principal, AI Enablement. He developed and runs the NZ Marketing Association's AI Meets Marketing and Advanced AI in Marketing courses.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>What does AI Innovisory do, and is it vendor-neutral?</summary>
+          <p>AI Innovisory is an Auckland-headquartered AI strategy, governance, workflow automation, and capability practice founded by Peter Mangin in 2023. It provides 90-day executive roadmaps, Fractional Chief AI Officer (CAIO) leadership, and hands-on workshops across New Zealand. It is 100% independent and vendor-neutral, accepting zero software commissions or referral fees.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where in New Zealand does Peter Mangin deliver AI workshops and courses?</summary>
+          <p>Peter Mangin delivers on-site executive briefings and team workshops in Auckland, Wellington, Christchurch, Queenstown, and nationwide across Aotearoa New Zealand. He also leads the 10-person Claude Code Intensive in Auckland and facilitates AI Meets Marketing and Advanced AI in Marketing for the New Zealand Marketing Association.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much time do New Zealand teams save with structured AI workflows?</summary>
+          <p>Participants in AI Innovisory workshops and advisory engagements (2023–2026) typically report recovering 2 to 5 hours per person weekly within the first month. Their self-reported task-level estimates show time reductions of 82% in compliance and policy review, 78% in internal information retrieval, and 68% in research synthesis and synthetic audience testing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do the NZ Privacy Act 2020, IPP3A, and Māori Data Sovereignty apply to AI?</summary>
+          <p>New Zealand organisations adopting AI must align tooling with domestic obligations rather than overseas templates — specifically Information Privacy Principle 3A (IPP3A, in force 1 May 2026) governing indirectly collected personal data, six-level data classification to eliminate unmapped shadow AI, and Māori Data Sovereignty principles over organisational datasets.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can boards, leadership teams, or event organisers contact Peter Mangin?</summary>
+          <p>Boards, executives, and conference organisers can reach Peter Mangin directly at <a href="mailto:hello@aiinnovisory.com">hello@aiinnovisory.com</a> or via <a href="https://aiinnovisory.com" target="_blank" rel="noopener">aiinnovisory.com</a> for AI strategy, Fractional Chief AI Officer (CAIO) engagements, NZ governance reviews, workshops, and keynote speaking.</p>
+        </details>
+      </div>
+    </details>
+    <details class="fold sec lineage" id="lineage" data-parent="about">
+      <summary>Under the hood · How this site works</summary>
 
       <div class="lineage__grid">
         <div>
@@ -1856,51 +1883,16 @@
           </details>
         </article>
       </div>
-    </section>
+    </details>
 
-    <!-- ── 08 / DIRECT ANSWERS (AEO FAQ) ───────────────────────────── -->
-    <section class="sec" id="faq" data-sec="08 / Direct Answers" data-hue="sun">
+    <section class="sec contact" id="contact" data-sec="07 / Daybreak" data-hue="sun">
       <header class="sh">
-        <p class="sh__code mono"><span>08</span> Direct Answers</p>
-        <h2 class="sh__h">Common questions, answered straight</h2>
+        <p class="sh__code mono"><span>07</span> Daybreak</p>
+        <h2 class="sh__h">It’s morning in Aotearoa.</h2>
+        <p class="daybreak__question">What shall we build today?</p>
+        <a class="btn btn--ink" href="mailto:hello@aiinnovisory.com">Start a conversation →</a>
       </header>
-
-      <div class="faq-grid">
-        <details class="faq-item" open>
-          <summary>Who is Peter Mangin?</summary>
-          <p>Peter Mangin is an Auckland-based AI strategist, educator, and open-source builder with 30+ years in technology and data leadership. Formerly Chief Operating Officer of realestate.co.nz, CIO of Saatchi &amp; Saatchi, and Chief Product &amp; AI Officer at Pure SEO (2023–24), he founded AI Innovisory in 2023 (enabling 400+ New Zealand organisations), where he is Principal, AI Enablement. He developed and runs the NZ Marketing Association's AI Meets Marketing and Advanced AI in Marketing courses.</p>
-        </details>
-        <details class="faq-item" open>
-          <summary>What does AI Innovisory do, and is it vendor-neutral?</summary>
-          <p>AI Innovisory is an Auckland-headquartered AI strategy, governance, workflow automation, and capability practice founded by Peter Mangin in 2023. It provides 90-day executive roadmaps, Fractional Chief AI Officer (CAIO) leadership, and hands-on workshops across New Zealand. It is 100% independent and vendor-neutral, accepting zero software commissions or referral fees.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Where in New Zealand does Peter Mangin deliver AI workshops and courses?</summary>
-          <p>Peter Mangin delivers on-site executive briefings and team workshops in Auckland, Wellington, Christchurch, Queenstown, and nationwide across Aotearoa New Zealand. He also leads the 10-person Claude Code Intensive in Auckland and facilitates AI Meets Marketing and Advanced AI in Marketing for the New Zealand Marketing Association.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How much time do New Zealand teams save with structured AI workflows?</summary>
-          <p>Participants in AI Innovisory workshops and advisory engagements (2023–2026) typically report recovering 2 to 5 hours per person weekly within the first month. Their self-reported task-level estimates show time reductions of 82% in compliance and policy review, 78% in internal information retrieval, and 68% in research synthesis and synthetic audience testing.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do the NZ Privacy Act 2020, IPP3A, and Māori Data Sovereignty apply to AI?</summary>
-          <p>New Zealand organisations adopting AI must align tooling with domestic obligations rather than overseas templates — specifically Information Privacy Principle 3A (IPP3A, in force 1 May 2026) governing indirectly collected personal data, six-level data classification to eliminate unmapped shadow AI, and Māori Data Sovereignty principles over organisational datasets.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How can boards, leadership teams, or event organisers contact Peter Mangin?</summary>
-          <p>Boards, executives, and conference organisers can reach Peter Mangin directly at <a href="mailto:hello@aiinnovisory.com">hello@aiinnovisory.com</a> or via <a href="https://aiinnovisory.com" target="_blank" rel="noopener">aiinnovisory.com</a> for AI strategy, Fractional Chief AI Officer (CAIO) engagements, NZ governance reviews, workshops, and keynote speaking.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- ── 09 / CONTACT: THREE DOORS AT DAWN ───────────────────────── -->
-    <section class="sec contact" id="contact" data-sec="09 / Contact" data-hue="sun">
-      <header class="sh">
-        <p class="sh__code mono"><span>09</span> Contact</p>
-        <h2 class="sh__h">Start a conversation</h2>
-      </header>
-
-      <p class="contact__lead">Pick the door that fits, or just write.</p>
+      <canvas class="sunrise" aria-hidden="true"></canvas>
       <a class="contact__mail" href="mailto:hello@aiinnovisory.com">hello@aiinnovisory.com</a>
 
       <ul class="doors">
@@ -1948,16 +1940,13 @@
   <nav class="sky-rail" aria-label="Page journey from night to dawn" data-sky-rail>
     <svg class="sky-rail__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.8 1.5a6.2 6.2 0 1 0 3.7 11.2A5.5 5.5 0 0 1 10.8 1.5z"/></svg>
     <div class="sky-rail__dots">
-      <button type="button" class="sky-rail__dot" data-jump="#top" data-label="00 · Walkable Aotearoa" aria-label="Jump to Hero" aria-current="true"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#innovisory" data-label="01 · AI Innovisory" aria-label="Jump to AI Innovisory"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#proof" data-label="02 · Proof &amp; 5-Rung Ladder" aria-label="Jump to Proof"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#about" data-label="03 · The Arc" aria-label="Jump to The Arc"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#work" data-label="04 · Work Bento" aria-label="Jump to Work"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#stage" data-label="05 · Rooms &amp; Curricula" aria-label="Jump to Rooms"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#code" data-label="06 · Code &amp; Writing" aria-label="Jump to Code &amp; Writing"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#lineage" data-label="07 · GEO Entity Graph" aria-label="Jump to GEO Entity Graph"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#faq" data-label="08 · Direct Answers" aria-label="Jump to Direct Answers"></button>
-      <button type="button" class="sky-rail__dot" data-jump="#contact" data-label="09 · Contact at Dawn" aria-label="Jump to Contact"></button>
+      <button type="button" class="sky-rail__dot" data-jump="#top" data-label="01 · Aotearoa" aria-label="Jump to Aotearoa" aria-current="true"></button>
+      <button type="button" class="sky-rail__dot" data-jump="#innovisory" data-label="02 · The Work" aria-label="Jump to The Work"></button>
+      <button type="button" class="sky-rail__dot" data-jump="#proof" data-label="03 · The Evidence" aria-label="Jump to The Evidence"></button>
+      <button type="button" class="sky-rail__dot" data-jump="#stage" data-label="04 · The Classroom" aria-label="Jump to The Classroom"></button>
+      <button type="button" class="sky-rail__dot" data-jump="#code" data-label="05 · After Hours" aria-label="Jump to After Hours"></button>
+      <button type="button" class="sky-rail__dot" data-jump="#about" data-label="06 · The Story" aria-label="Jump to The Story"></button>
+      <button type="button" class="sky-rail__dot" data-jump="#contact" data-label="07 · Daybreak" aria-label="Jump to Daybreak"></button>
     </div>
     <svg class="sky-rail__icon sky-rail__icon--sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.1 3.1l1.4 1.4M11.5 11.5l1.4 1.4M12.9 3.1l-1.4 1.4M4.5 11.5l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
   </nav>
@@ -2264,11 +2253,14 @@ function stopStatic(i){const[x,y]=CARDS[i].at,z=T[x][y].h,cx=x+.5,cy=y+.5;
  if(i===4){box(cx-.3,cy-.3,z,.6,.6,1.1,TH.stone==="#FFFFFF"?"#FFFFFF":TH.dish);const p=P(cx,cy,z+1.1);g.fillStyle=TH.dish;g.beginPath();g.ellipse(p[0],p[1]-a*.34,a*.44,a*.3,-.5,0,3.15);g.fill();if(TH.flat||TH.edge){g.strokeStyle=TH.ink;g.lineWidth=1;g.stroke()}line(p,[p[0]+a*.42,p[1]-a*.74],TH.ink,1.3)}}
 function glowAt(x,y,r,al){const p=P(x,y,1.5),G=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);G.addColorStop(0,`rgba(255,178,90,${al})`);G.addColorStop(1,"rgba(255,178,90,0)");g.fillStyle=G;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill()}
 function eachCell(fn){for(let s=0;s<GW+GH;s++)for(let x=0;x<GW;x++){const y=s-x;if(y>=0&&y<GH)fn(x,y)}}
+function renderTerrain(){
+ eachCell((x,y)=>{tile(x,y);(F[x+","+y]||[]).forEach(o=>feature(x,y,o));CARDS.forEach((c,i)=>{if(c.at[0]===x&&c.at[1]===y)stopStatic(i)})});
+}
 function buildLayer(){const pad=a*4;lw=Math.ceil((GW+GH)*a+pad*2);lh=Math.ceil((GW+GH)*a/2+a*9+pad);
  let d=dpr;if(lw*lh*d*d>15e6)d=Math.sqrt(15e6/(lw*lh));
  layer.width=lw*d;layer.height=lh*d;const m=layer.getContext("2d");m.setTransform(d,0,0,d,0,0);const keep=[g,ox,oy];g=m;ox=GH*a+pad;oy=a*8;lox=ox;loy=oy;
  if(TH.cast){const tmp=document.createElement("canvas");tmp.width=layer.width;tmp.height=layer.height;const q=tmp.getContext("2d");q.setTransform(d,0,0,d,0,0);g=q;eachCell((x,y)=>{if(land(T[x][y]))poly([P(x-.9,y+1.3,-.8),P(x+.1,y+1.3,-.8),P(x+.1,y+2.3,-.8),P(x-.9,y+2.3,-.8)],"#000000")});g=m;g.globalAlpha=TH.cast;g.drawImage(tmp,0,0,lw,lh);g.globalAlpha=1}
- eachCell((x,y)=>{tile(x,y);(F[x+","+y]||[]).forEach(o=>feature(x,y,o));CARDS.forEach((c,i)=>{if(c.at[0]===x&&c.at[1]===y)stopStatic(i)})});
+ renderTerrain();
  if(TH.glow){g.globalCompositeOperation="lighter";CARDS.forEach((c,i)=>{if(i<4)glowAt(c.at[0]+.5,c.at[1]-.2,a*3,.42)});g.globalCompositeOperation="source-over"}
  [g,ox,oy]=keep}
 const START=(()=>{const[x,y]=CARDS[0].at;for(const[m,n]of[[0,1],[1,0],[0,-1],[-1,0]])if(!blocked(x+m,y+n))return[x+m,y+n];return[x,y]})();let me={x:START[0],y:START[1],route:[],sx:START[0],sy:START[1],sz:1,mode:"walk",k:0,f:1,trail:[]},active=0,hover=null,last=0,dirty=true,satClock=0,satHold=false;
@@ -2322,15 +2314,158 @@ function satellite(t=0){const u=reduced?.5:.5+(mob?.12:.3)*Math.sin(satClock*.07
  if(active===4){const[d,e]=CARDS[4].at,k=P(d+.5,e+.5,T[d][e].h+1.1);g.setLineDash([5,5]);g.strokeStyle=S2.beam;g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(k[0],k[1]);g.stroke();g.setLineDash([]);
   if(!reduced){for(let m=0;m<3;m++){const p=(t*.85+m/3)%1,px=x+(k[0]-x)*p,py=y+(k[1]-y)*p;circ([px,py],2.6,"#FFB65C")}}}}
 const STARS=Array.from({length:150},(_,i)=>[hash(i,1,5),hash(i,2,6),.5+hash(i,3,7)*1.1,.35+hash(i,4,8)*.6]);
-const CRUX=[[0.43,0.12,2.1],[0.455,0.165,1.9],[0.415,0.152,1.8],[0.445,0.142,1.6],[0.438,0.155,1.1]];
+// Auckland sky. J2000 right ascension (hours) and declination (degrees).
+// Pick the highest complete pattern and draw its local orientation in the sky.
+const patterns = [
+  ["Southern Cross", [[12.443,-63.1],[12.519,-57.11],[12.795,-59.69],[12.252,-58.75],[12.357,-60.4]], [[0,1],[2,3]]],
+  ["Orion", [[5.919,7.41],[5.419,6.35],[5.533,-.3],[5.603,-1.2],[5.679,-1.94],[5.242,-8.2],[5.796,-9.67]], [[0,1],[1,2],[2,3],[3,4],[4,0],[2,5],[5,6],[6,4]]],
+  ["Scorpius", [[16.006,-22.62],[16.49,-26.43],[16.84,-34.29],[16.87,-38.05],[17.62,-43],[17.79,-40.13],[17.56,-37.1]], [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]],
+  ["Southern Triangle", [[16.81,-69.03],[15.919,-63.43],[15.315,-68.68]], [[0,1],[1,2],[2,0]]]
+];
+const rad = Math.PI/180, sinD = x=>Math.sin(x*rad), cosD = x=>Math.cos(x*rad);
+const nzMonth = () => Number(new Intl.DateTimeFormat("en-NZ",{month:"numeric",timeZone:"Pacific/Auckland"}).format(new Date()));
+let phase, night, pattern, month, weather=[], nextForecast=0;
+const almanac=hero.querySelector("[data-almanac]"), forecastLabel=hero.querySelector("[data-weather]");
+function updateSky(){
+  const days=Date.now()/86400000-10957.5, lat=-36.85;
+  const sidereal=(280.4606+360.98564737*days+174.76)%360;
+  function horizontal(ra,dec){
+    const h=sidereal-ra*15;
+    return [cosD(dec)*sinD(h), sinD(lat)*cosD(dec)*cosD(h)-cosD(lat)*sinD(dec),
+      sinD(lat)*sinD(dec)+cosD(lat)*cosD(dec)*cosD(h)];
+  }
+  pattern=patterns.map(([name,stars,lines])=>{
+    const points=stars.map(p=>horizontal(...p));
+    const centre=[0,1].map(i=>points.reduce((n,p)=>n+p[i],0)/points.length);
+    const offsets=points.map(([x,y])=>[x-centre[0],y-centre[1]]);
+    const radius=Math.max(...offsets.map(p=>Math.hypot(...p)));
+    return {name,lines,stars:offsets.map(p=>p.map(v=>v/radius)),alt:Math.min(...points.map(p=>p[2]))};
+  }).sort((a,b)=>b.alt-a.alt)[0];
+  // Low-order solar and lunar longitude series, accurate enough for a small phase icon.
+  const M=357.529+0.98560028*days, D=297.85+12.19074912*days, L=134.963+13.064993*days;
+  const sun=280.459+0.98564736*days+1.915*sinD(M)+.02*sinD(2*M);
+  const ra=Math.atan2(cosD(23.44)*sinD(sun),cosD(sun))/rad/15;
+  night=horizontal(ra,Math.asin(sinD(23.44)*sinD(sun))/rad)[2]<0;
+  phase=(D+6.289*sinD(L)+1.274*sinD(2*D-L)+.658*sinD(2*D)+.214*sinD(2*L)-1.915*sinD(M))%360;
+  if(phase<0) phase+=360;
+  almanac.textContent="Auckland sky · "+pattern.name+" · Moon "+Math.round(50*(1-cosD(phase)))+"% lit";
+  if(month!==nzMonth()){
+    month=nzMonth();
+    TH.tree.dots=month===12||month===1?"#ff6757":null;
+    TH.tree.poh=month>=3&&month<=5?["#38645e","#518277"]:["#1B4F4A","#215C56"];
+    if(ready){layerKey="";layout()}
+  }
+  dirty=true;
+}
+function drawSkyDetail(){
+  const r=Math.min(W,H)*(mob?.058:.05), cx=mob?W*.79:W*.6, cy=mob?H*.17:H*.16;
+  const stars=pattern.stars.map(([x,y])=>[(mob?.21:.435)*W+x*r,(mob?.15:.17)*H+y*r]);
+  for(const [i,j] of pattern.lines) line(stars[i],stars[j],"#f6ebd545",1);
+  stars.forEach((p,i)=>circ(p,i<2?2.1:1.45,"#F6EBD5"));
+  g.save();g.translate(cx,cy);
+  g.shadowColor="#ffd59499";g.shadowBlur=r*dpr*.95;
+  circ([0,0],r,"#393660");g.shadowBlur=0;
+  // In the southern hemisphere a waxing moon is lit on the left.
+  if(phase>180)g.scale(-1,1);
+  g.beginPath();g.arc(0,0,r,Math.PI/2,Math.PI*1.5);
+  const k=-cosD(phase);
+  g.ellipse(0,0,Math.abs(k)*r,r,0,-Math.PI/2,Math.PI/2,k<0);
+  g.fillStyle="#F6EBD5";g.fill();g.restore();
+}
+function condition(symbol){
+  if(/snow|sleet/.test(symbol))return "Snow or sleet";
+  if(/rain/.test(symbol))return "Rain";
+  return ({clearsky:"Clear",fair:"Fair",cloudy:"Cloudy",partlycloudy:"Partly cloudy",fog:"Fog"})[symbol]||"Overcast";
+}
+function updateWeatherLabel(){
+  const row=weather[active];
+  forecastLabel.hidden=!row;
+  if(row)forecastLabel.textContent=(active===4?"Southern Alps":cards[active].querySelector("h3").textContent)+" · "+row.temp+"°C · "+condition(row.symbol);
+  hero.querySelector("[data-credit]").hidden=!weather.some(Boolean);
+}
+async function refreshForecast(){
+  if(!inView||document.hidden||Date.now()<nextForecast)return;
+  nextForecast=Date.now()+900000;
+  try{
+    const response=await fetch("/forecast.json",{signal:AbortSignal.timeout(7500)});
+    if(!response.ok)throw Error();
+    const rows=await response.json();
+    if(!Array.isArray(rows)||rows.length!==5)throw Error();
+    weather=rows;
+    nextForecast=Date.now()+3600000;
+  }catch{weather=[]}
+  updateWeatherLabel();dirty=true;
+}
+updateSky();
+setInterval(()=>{updateSky();refreshForecast()},60000);
+function localWeather(t){
+  weather.forEach((row,i)=>{
+    if(!row||/clearsky|fair/.test(row.symbol))return;
+    const pos=i===4?proj(170.14,-43.6):CARDS[i].at;
+    const [x,y]=P(pos[0]+.5,pos[1]+.5,i===4?10:5);
+    const drift=Math.sin(t*.24+i)*a;
+    const snow=/snow|sleet/.test(row.symbol);
+    if(snow||/rain/.test(row.symbol)){
+      for(let j=0;j<22;j++){
+        const v=(hash(i,j)+t*(snow?.54:1.5))%1;
+        const X=x+drift+(hash(i,j,4)-.5)*a*3-v*5,Y=y+v*a*1.6;
+        if(snow)circ([X,Y],1.3,"#fffbee");
+        else line([X,Y],[X-1,Y+4],"#b3dfffba",1.2);
+      }
+    }
+    for(const [u,v,s] of PUFF)circ([x+drift+u*a,y+v*a],a*s,"#899ac4ba");
+  });
+}
+// Timetabled miniature journeys. The train follows the same walkable cells as the player.
+const trainPath=path(nearestLand(172.64,-43.53),nearestLand(171.24,-44.4))||[];
+const kiwiHome=nearestLand(175.6,-38.45);
+function life(t){
+  const u=(1-Math.cos(t*.23))/2;
+  const [fx,fy]=P(...proj(174.72-.45*u,-41.32-.06*u));
+  g.save();g.translate(fx,fy);g.scale(Math.sin(t*.23)>0?-1:1,1);
+  line([-17,1],[-4,0],"#93d2d7a6",1);
+  poly([[-8,-2],[8,-2],[5,2],[-6,2]],"#f5e9d4");
+  g.fillStyle="#f59857";g.fillRect(-5,-5,8,3);g.restore();
+  const flight=(t%39)/11;
+  if(flight<1){
+    const [x,y]=P(...proj(174.76,-36.85));
+    g.save();g.translate(x+(1-flight)*W*.34,y-(1-flight)*H*.17);g.rotate(-.35);
+    g.globalAlpha=Math.min(1,(1-flight)*6,flight*5);
+    poly([[-12,0],[-2,-2],[4,-9],[6,-9],[3,-2],[10,-1],[12,-4],[12,4],[10,1],[3,2],[6,9],[4,9],[-2,2]],"#f9ebcf");
+    circ([5,9],1.5,"#ff836a");g.restore();
+  }
+  const rail=(t%33)/12;
+  if(rail<1&&trainPath.length>1){
+    for(let i=0;i<3;i++){
+      const q=rail*(trainPath.length+2)-i*.65,j=Math.floor(q);
+      if(!trainPath[j+1]||!trainPath[j])continue;
+      const [x,y]=trainPath[j].map((v,k)=>v+(trainPath[j+1][k]-v)*(q-j));
+      box(x+.25,y+.25,1,.43,.43,.7,i?"#e6d6bb":"#ff8553");
+    }
+  }
+  if(night){
+    const [x,y]=P(kiwiHome[0]+.5,kiwiHome[1]+.5,1);
+    g.save();g.translate(x+Math.sin(t*.6)*6,y);
+    g.fillStyle="#d69d60";g.fillRect(-3,-4,1,5);g.fillRect(1,-4,1,5);
+    circ([0,-6],5,"#865443");const bob=Math.sin(t*2)*2;
+    circ([5,-7+bob],3,"#b58054");circ([6,-8+bob],.95,"#17153b");
+    line([7,-7+bob],[13,-1+bob],"#ffd395",1.35);g.restore();
+  }
+}
 function sky(t=0){g.fillStyle=TH.bg;g.fillRect(0,0,W,H);
  if(TH.stars){for(let i=0;i<STARS.length;i++){const[u,v,r,al]=STARS[i],tw=reduced?al:al*(.78+.22*Math.sin(t*1.8+i));g.fillStyle=`rgba(246,235,213,${tw.toFixed(3)})`;g.fillRect(u*W,v*H,r,r)}
-  if(!mob){g.strokeStyle="rgba(246,235,213,0.16)";g.lineWidth=1;g.beginPath();g.moveTo(CRUX[0][0]*W,CRUX[0][1]*H);g.lineTo(CRUX[1][0]*W,CRUX[1][1]*H);g.moveTo(CRUX[2][0]*W,CRUX[2][1]*H);g.lineTo(CRUX[3][0]*W,CRUX[3][1]*H);g.stroke();CRUX.forEach(([u,v,r])=>circ([u*W,v*H],r,"#F6EBD5"))}}
- if(!reduced&&!mob){const cyc=t%11;if(cyc<1.15){const p=cyc/1.15,sx=W*(.36+p*.18),sy=H*(.08+p*.14),G=g.createLinearGradient(sx,sy,sx-48,sy-36);G.addColorStop(0,"rgba(255,182,92,0.85)");G.addColorStop(1,"rgba(255,182,92,0)");line([sx-48,sy-36],[sx,sy],G,1.8);circ([sx,sy],2,"#F6EBD5")}
+  drawSkyDetail()}
+ if(!reduced&&!mob){const cyc=(t+34)%47;if(cyc<1.15){const p=cyc/1.15,sx=W*(.36+p*.18),sy=H*(.08+p*.14),G=g.createLinearGradient(sx,sy,sx-48,sy-36);G.addColorStop(0,"rgba(255,182,92,0.85)");G.addColorStop(1,"rgba(255,182,92,0)");line([sx-48,sy-36],[sx,sy],G,1.8);circ([sx,sy],2,"#F6EBD5")}
   if(active===3||active===4){g.save();g.globalCompositeOperation="lighter";for(let k=0;k<3;k++){const ay=H*(.73+k*.04),G=g.createLinearGradient(W*.25,ay-55,W*.25,ay+35);G.addColorStop(0,"rgba(127,166,255,0)");G.addColorStop(.5,k===1?"rgba(244,143,177,0.14)":"rgba(59,117,114,0.18)");G.addColorStop(1,"rgba(23,21,59,0)");g.fillStyle=G;g.beginPath();g.moveTo(W*.18,ay+35);for(let u=0;u<=12;u++){const x=W*(.18+u*.038),y=ay+Math.sin(u*.7+t*1.1+k)*14;g.lineTo(x,y)}g.lineTo(W*.64,ay+35);g.closePath();g.fill()}g.restore()}}
- if(TH.moon&&!mob){const p=[W*.6,H*.16],r=Math.min(W,H)*.05,G=g.createRadialGradient(p[0],p[1],r,p[0],p[1],r*3.2);G.addColorStop(0,"rgba(246,235,213,.14)");G.addColorStop(1,"rgba(246,235,213,0)");g.fillStyle=G;g.beginPath();g.arc(p[0],p[1],r*3.2,0,7);g.fill();circ(p,r,"#F6EBD5")}}
+ if(!reduced && (t+72)%157<1.6){
+   for(let i=0;i<4;i++){
+     const u=((t+72)%157-i*.23)/.85;
+     if(u>0&&u<1){const x=W*(.32+i*.07+u*.15),y=H*(.09+u*.23);line([x-20,y-14],[x,y],"#ffd99fbb",1.4);circ([x,y],2,"#ffdfb6")}
+   }
+ }
+}
 function layout(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mob=W<=820;const B=landBounds;a=mob?(W<=480?13:17):Math.min(W*.62/(B.u1-B.u0),H*.84/(B.v1-B.v0));
- ox=W*.655-(B.u0+B.u1)/2*a;oy=H*.54-(B.v0+B.v1)/2*a;
+ ox=W*(W<1100?.61:.655)-(B.u0+B.u1)/2*a;oy=H*(W<1100?.51:.54)-(B.v0+B.v1)/2*a;
  const key=[lookName,a,dpr].join();if(key!==layerKey){buildLayer();layerKey=key}
  placePins();dirty=true}
 function placePins(){if(mob)return;CARDS.forEach((c,i)=>{if(i===4)return;const[x,y]=c.at,z=T[x][y].h,lift=[11,6.6,3.6,3.2][i],p=P(x+.5,y+.5,z+lift),b=WRAPS[i];b.style.left=p[0]+"px";b.style.top=(cv.offsetTop+p[1])+"px"})}
@@ -2360,14 +2495,27 @@ function drawHoverRoute(t){
  g.restore()}
 function draw(t){if(mob){ox=W/2-(me.sx-me.sy)*a;oy=H*.64-(me.sx+me.sy+1)*a/2}
  g=main;g.setTransform(dpr,0,0,dpr,0,0);sky(t);g.drawImage(layer,ox-lox,oy-loy,lw,lh);
+ life(reduced?6:t);
  drawHoverRoute(t);
  blades(reduced?1:t);figure(t);if(!(me.mode==="hover"&&me.k>.2))occluders(t);lamp(t);
- satellite(t);clouds(t)}
+ satellite(t);clouds(t);localWeather(reduced?0:t)}
 function go(x,y){const s0=[Math.round(me.x),Math.round(me.y)],d=Math.hypot(x-me.x,y-me.y);
- if(reduced){const r=path(s0,[x,y]);if(!r)return;me.x=me.sx=x;me.y=me.sy=y;const c=at(x,y);me.sz=c&&c.k!=="s"?c.h:0;me.route=[];me.mode="walk";me.k=0;arrive();sfx.unlock();const pi=CARDS.findIndex(q=>q.at[0]===x&&q.at[1]===y);if(pi>=0)sfx.place(pi);dirty=true;return}
+ if(reduced){if(blocked(x,y))return;me.x=me.sx=x;me.y=me.sy=y;const c=at(x,y);me.sz=c&&c.k!=="s"?c.h:0;me.route=[];me.mode="walk";me.k=0;arrive();sfx.unlock();const pi=CARDS.findIndex(q=>q.at[0]===x&&q.at[1]===y);if(pi>=0)sfx.place(pi);dirty=true;return}
  sfx.unlock();if(d>19){me.mode="hover";me.route=[[x,y]];me.trail=[];me.onSea=false;sfx.ride("hover");dirty=true;return}
  const r=path(s0,[x,y]);if(!r)return;me.route=r.slice(1);me.mode=d>5?"skate":"walk";sfx.ride(me.mode==="skate"?"skate":null);dirty=true}
-function arrive(){const X=Math.round(me.x),Y=Math.round(me.y);CARDS.forEach((c,i)=>{if(Math.abs(c.at[0]-X)+Math.abs(c.at[1]-Y)<=1&&active!==i)activate(i)})}
+const secrets=[
+  [kiwiHome,"A kiwi in the bush",true],
+  [nearestLand(172.78,-34.56),"Cape Rēinga · Two seas meet",false],
+  [nearestLand(168.0,-46.98),"Rakiura · Land of glowing skies",false]
+];
+const discovery=document.createElement("span");
+discovery.setAttribute("role","status");
+discovery.style.color="var(--amber)";
+almanac.before(discovery);
+function arrive(){
+ const secret=secrets.find(([[x,y],label,dark])=>(!dark||night)&&Math.hypot(me.x-x,me.y-y)<1.8);
+ discovery.textContent=secret?"✦ "+secret[1]:"";
+ const X=Math.round(me.x),Y=Math.round(me.y);CARDS.forEach((c,i)=>{if(Math.abs(c.at[0]-X)+Math.abs(c.at[1]-Y)<=1&&active!==i)activate(i)})}
 function pick(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left-ox,my=e.clientY-r.top-oy,u=(mx/a+2*my/a)/2,v=(2*my/a-mx/a)/2;let best=null;for(const h of[1,2]){const X=Math.floor(u+h*.36),Y=Math.floor(v+h*.36),c=at(X,Y);if(c&&c.h===h&&!blocked(X,Y))best=[X,Y]}if(!best){const X=Math.floor(u),Y=Math.floor(v);if(!blocked(X,Y))best=[X,Y]}return best}
 for(const[e,v]of[["pointerenter",true],["pointerleave",false],["focusin",true],["focusout",false]])WRAPS[4].addEventListener(e,()=>{satHold=v});
 cv.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const p=pick(e);if(String(p)!==String(hover)){hover=p;hoverRoute=p&&!me.route.length&&Math.hypot(p[0]-me.x,p[1]-me.y)<=19?path([Math.round(me.x),Math.round(me.y)],p):null;dirty=true}});
@@ -2383,8 +2531,8 @@ function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;
  if(!reduced||dirty){draw(t);dirty=false}
  reduced?setTimeout(()=>requestAnimationFrame(loop),200):requestAnimationFrame(loop)}
 addEventListener("resize",()=>{if(ready){layout();landmarks()}});
-new IntersectionObserver(([e])=>{inView=e.isIntersecting;dirty=true;inView?sfx.resume():sfx.pause()}).observe(cv);
-const LM={about:"road",work:"town",innovisory:"hq",proof:"stairs",stage:"theatre",code:"workshop",lineage:"observatory",toolkit:"shed",faq:"lighthouse",contact:"ferry"};
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;dirty=true;if(inView)refreshForecast();inView?sfx.resume():sfx.pause()}).observe(cv);
+const LM={about:"road",innovisory:"hq",proof:"stairs",stage:"theatre",code:"workshop"};
 const LAMP="#FFC56E",MOONC="#F6EBD5",STONE="#4A4870";
 function lampGlow(p,r,al=.5){g.globalCompositeOperation="lighter";const G=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);G.addColorStop(0,`rgba(255,178,90,${al})`);G.addColorStop(1,"rgba(255,178,90,0)");g.fillStyle=G;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.globalCompositeOperation="source-over"}
 function lit(x,y,w,d,h,c){box(x,y,0,w,d,h,c);for(let z=.45;z+.45<h;z+=.85){for(let u=.12;u+.2<w;u+=.42)poly([P(x+u,y+d,z),P(x+u+.2,y+d,z),P(x+u+.2,y+d,z+.45),P(x+u,y+d,z+.45)],LAMP);for(let v=.12;v+.2<d;v+=.42)poly([P(x+w,y+v,z),P(x+w,y+v+.2,z),P(x+w,y+v+.2,z+.45),P(x+w,y+v,z+.45)],shade(LAMP,.82))}}
@@ -2406,9 +2554,79 @@ function landmarks(){const k=innerWidth;if(k===lmW)return;lmW=k;const keep=[g,ox
   const w=c.clientWidth,h=c.clientHeight;if(!w)continue;const d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);a=w/15;ox=w/2;oy=h*.74-3*a;SCENE[kind]()}
  [g,ox,oy,a]=keep;dirty=true}
 
+// Reuse the island geometry and sprite. Cache only the visible morning scene.
+function setupDaybreak(){
+  const canvas=document.querySelector(".sunrise"), ctx=canvas.getContext("2d");
+  const homePath=path(kiwiHome,START)||[CARDS[0].at,START];
+  const island=document.createElement("canvas");
+  const daylight={...LOOKS.night,windows:null,glow:false,sh:"#8fc7c3",fy:"#68b3b5",waves:"#e5eee0",
+    paddock:["#74ae82","#599d80","#86b487","#65a77d"],
+    house:["#b47263","#78869e","#ac7769","#697b98"],tower:"#63567a",accent:"#fff4c5",
+    tree:{...LOOKS.night.tree,pine:["#286563","#337c69"],poh:["#38765c","#4b946b"]},
+    t:{...LOOKS.night.t,b:["#f5d3a0","#d7ac92","#a28285"],n:["#fff8e6","#c9c3cd","#9797bc"]}};
+  let visible=false,frame=0,began=null;
+  function paint(ms){
+    frame=0;
+    if(!visible)return;
+    if(began===null)began=ms;
+    const progress=reduced?1:clamp((ms-began)/4000),rise=1-(1-progress)**3;
+    const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+    if(!w||!h)return;
+    const saved=[g,TH,a,ox,oy,me];
+    try{
+      const B=landBounds;
+      a=Math.min(.87*w/(B.u1-B.u0),.76*h/(B.v1-B.v0));
+      ox=w*.5-(B.u0+B.u1)*a/2;oy=h*.56-(B.v0+B.v1)*a/2;
+      TH=daylight;
+      if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)||!island.width){
+        canvas.width=island.width=Math.round(w*d);canvas.height=island.height=Math.round(h*d);
+        g=island.getContext("2d");g.setTransform(d,0,0,d,0,0);
+        renderTerrain();
+      }
+      g=ctx;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+      const x=w*.42,y=h*(.56-.29*rise),radius=Math.min(w,h)*.118;
+      const glow=g.createRadialGradient(x,y,radius*.7,x,y,radius*2.25);
+      glow.addColorStop(0,"#fff5ba");glow.addColorStop(1,"#fff2b000");
+      circ([x,y],radius*2.25,glow);circ([x,y],radius,"#fff9de");
+      for(let i=0;i<12;i++){
+        const X=w*(.1+.75*hash(i,13)+.025*rise),Y=h*(.13+.7*hash(i,4));
+        line([X,Y],[X+w*(.03+.11*hash(i,5)),Y],"#fff8df88",i%3+1);
+      }
+      g.drawImage(island,0,0,w,h);
+      blades(progress*3);
+      for(const {at:[u,v]} of CARDS.slice(0,4)){
+        const foot=P(u+.9,v+.85,1),head=[foot[0],foot[1]-a*.85];
+        line(foot,head,"#62526b",1.5);
+        const lit=progress<.65;
+        circ(head,2,lit?"#fffce2":"#62526b");
+        if(lit)lampGlow(head,a*2.5,.9*(1-progress/.65));
+      }
+      const walk=clamp(progress*1.25)*(homePath.length-1);
+      const step=Math.floor(walk),[x0,y0]=homePath[step],[x1,y1]=homePath[step+1]||START;
+      me={x:x0,y:y0,sx:x0+(x1-x0)*(walk-step),sy:y0+(y1-y0)*(walk-step),
+        sz:at(x0,y0).h,mode:"walk",k:0,route:step<homePath.length-1?[START]:[]};
+      figure(progress*4);
+      for(let i=0;i<3;i++){
+        const X=w*(.12+i*.046+.12*progress),Y=h*(.27-.04*i)+3*Math.sin(i+progress*8);
+        const flap=3*Math.cos(i+progress*25);
+        line([X-5,Y-flap],[X,Y],"#755572",1.6);line([X,Y],[X+5,Y-flap],"#755572",1.6);
+      }
+    }finally{[g,TH,a,ox,oy,me]=saved}
+    if(progress<1)queue();
+  }
+  function queue(){if(!frame&&visible)frame=requestAnimationFrame(paint)}
+  island.width=0;
+  new ResizeObserver(queue).observe(canvas);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(!visible)began=null;
+    queue();
+  },{threshold:.12}).observe(canvas);
+}
 const start=()=>{hero.classList.remove("world-wait");hero.classList.add("world-on");ready=true;layout();landmarks();requestAnimationFrame(loop)};
 start();
-return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true},redrawLandmarks(){lmW=0;landmarks()}};
+setupDaybreak();
+return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;updateWeatherLabel();dirty=true},redrawLandmarks(){lmW=0;landmarks()}};
     };
     // The map is built after first paint, so it never holds up the page.
     hero.classList.add("world-wait");
@@ -2539,7 +2757,7 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
         { id: "#person", label: "Peter Mangin", sub: "Wikidata Q139076589 · Canonical Root", col: "#FFB65C", r: 19, x: 0.5, y: 0.5, url: "https://www.wikidata.org/wiki/Q139076589", cta: "Open Wikidata ↗" },
         { id: "#ai-innovisory", label: "AI Innovisory", sub: "ProfessionalService · 400+ NZ orgs enabled", col: "#FF8A65", r: 13, a: -0.55, d: 0.35, url: "https://aiinnovisory.com", cta: "Open aiinnovisory.com ↗" },
         { id: "#nzma", label: "NZMA Courses", sub: "AI Meets Marketing & Advanced AI", col: "#FFB65C", r: 12, a: 0.45, d: 0.35, url: "https://marketing.org.nz", cta: "Open marketing.org.nz ↗" },
-        { id: "#c-suite", label: "C-Suite Lineage", sub: "COO realestate.co.nz · CIO Saatchi · CPO Pure SEO", col: "#F6EBD5", r: 12, a: 1.55, d: 0.34, url: "#about", cta: "Jump to The Arc ↓" },
+        { id: "#c-suite", label: "C-Suite Lineage", sub: "COO realestate.co.nz · CIO Saatchi · CPO Pure SEO", col: "#F6EBD5", r: 12, a: 1.55, d: 0.34, url: "#about", cta: "Jump to The Story ↓" },
         { id: "#featured-work", label: "60 GitHub Repos", sub: "consequence-engine · looking-up · ak-live", col: "#7FA6FF", r: 13, a: 2.6, d: 0.36, url: "https://github.com/peteinakl", cta: "Open GitHub ↗" },
         { id: "#insights", label: "GEO & IPP3A Essays", sub: "Share of Model · Sovereignty · NZ Privacy Law", col: "#F48FB1", r: 12, a: -2.55, d: 0.36, url: "https://aiinnovisory.com/insights", cta: "Read Insights ↗" },
         { id: "#llms-txt", label: "llms.txt & @graph", sub: "Machine-readable RAG & FAQPage endpoints", col: "#7FA6FF", r: 11, a: -1.55, d: 0.33, url: "/llms.txt", cta: "Open llms.txt ↗" }
@@ -2682,6 +2900,16 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
     document.querySelectorAll("[data-odo], .metric-bar").forEach(el => obs.observe(el));
 
+    function openFold() {
+      const fold = document.getElementById(location.hash.slice(1));
+      if (!fold?.matches("details.fold")) return;
+      fold.open = true;
+      fold.scrollIntoView({block:"start"});
+    }
+    addEventListener("hashchange", openFold);
+    openFold();
+
+
     let hudTimer = 0;
     const railDots = [...document.querySelectorAll(".sky-rail__dot")];
     railDots.forEach(dot => {
@@ -2694,7 +2922,7 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
     const secObs = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (en.isIntersecting) {
-          const id = "#" + en.target.id;
+          const id = "#" + (en.target.dataset.parent || en.target.id);
           railDots.forEach(d => d.setAttribute("aria-current", String(d.dataset.jump === id)));
           if (hud && en.target.dataset.sec) {
             hud.dataset.hue = en.target.dataset.hue || "paper";
@@ -2706,7 +2934,7 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
         }
       });
     }, { rootMargin: "-45% 0px -52% 0px" });
-    document.querySelectorAll("#top, [data-sec]").forEach(s => secObs.observe(s));
+    document.querySelectorAll("#top, [data-sec], [data-parent]").forEach(s => secObs.observe(s));
 
     // ── 8. ⌘K COMMAND PALETTE & QUICK EXPLORER
     (() => {
@@ -2717,15 +2945,16 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
       const closeBtn = document.querySelector("[data-cmd-close]");
       if (!modal || !input || !list) return;
       const CMDS = [
-        { label: "01 · AI Innovisory (400+ NZ Organisations)", sub: "Jump to practice & 90-day roadmaps", run: () => location.hash = "#innovisory" },
-        { label: "02 · Proof & Interactive 5-Rung AI Ladder", sub: "82% compliance, 78% retrieval benchmark", run: () => location.hash = "#proof" },
-        { label: "03 · The Arc (30+ Years C-Suite & Code)", sub: "Saatchi CIO, realestate.co.nz COO, Pure SEO CPO", run: () => location.hash = "#about" },
-        { label: "04 · Work Bento (Advisory, Courses, 60 Repos)", sub: "Filterable portfolio grid", run: () => location.hash = "#work" },
-        { label: "05 · Rooms & Curricula (1,000+ Participants)", sub: "Claude Code Intensive & NZMA courses", run: () => location.hash = "#stage" },
-        { label: "06 · Open Source & Selected Essays", sub: "consequence-engine, looking-up, GEO & IPP3A", run: () => location.hash = "#code" },
-        { label: "07 · GEO Entity Graph (Wikidata Q139076589)", sub: "Interactive Schema.org @graph constellation", run: () => location.hash = "#lineage" },
-        { label: "08 · Direct Answers (AEO FAQ)", sub: "Six atomic citation-ready answers", run: () => location.hash = "#faq" },
-        { label: "09 · Start a Conversation (hello@aiinnovisory.com)", sub: "Boards, Teams & Event Organisers", run: () => location.hash = "#contact" },
+        { label: "01 · Aotearoa", sub: "Walk the map", run: () => location.hash = "#top" },
+        { label: "02 · The Work", sub: "AI Innovisory and advisory services", run: () => location.hash = "#innovisory" },
+        { label: "03 · The Evidence", sub: "Proof and the AI Adoption Ladder", run: () => location.hash = "#proof" },
+        { label: "04 · The Classroom", sub: "Courses and speaking", run: () => location.hash = "#stage" },
+        { label: "05 · After Hours", sub: "Open source code and writing", run: () => location.hash = "#code" },
+        { label: "06 · The Story", sub: "About Peter and his career", run: () => location.hash = "#about" },
+        { label: "07 · Daybreak", sub: "Contact Peter", run: () => location.hash = "#contact" },
+        ...[["work","Full portfolio"],["faq","Frequently asked questions"],["lineage","Under the hood · GEO graph"]].map(([id,label]) => ({
+          label, sub: "Explore more", run: () => { location.hash = id; openFold(); }
+        })),
         { label: "Fly Hover-Speeder to Queenstown", sub: "Hero World · Trigger southern aurora flight", run: () => { location.hash = "#top"; activate(3); if (world) world.goTo(3); } },
         { label: "Lock LEO · 550km Satellite Telemetry Beam", sub: "Hero World · Beam data to Tekapo receiver", run: () => { location.hash = "#top"; activate(4); if (world) world.goTo(4); } },
         { label: "Open Machine Entity Summary (/llms.txt)", sub: "GEO · View raw llmstxt.org specification", run: () => window.open("/llms.txt", "_blank") },
@@ -2794,6 +3023,7 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
       st.setProperty("--dawn", Math.pow(clamp((p - 0.38) / 0.62), 1.5).toFixed(3));
     };
     addEventListener("scroll", () => { if (!dawnQueued) { dawnQueued = true; requestAnimationFrame(setDawn); } }, { passive: true });
+    new ResizeObserver(setDawn).observe(document.body);
     addEventListener("resize", setDawn);
     setDawn();
   </script>
@@ -2813,9 +3043,9 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
       // Sections, in page order. Time counts while a section crosses the middle of the viewport.
       const SECTIONS = [
         ["#top", "Hero map"], ["section.ticker", "Ticker"], ["#innovisory", "Innovisory"],
-        ["#proof", "Proof & ladder"], ["section.moonband", "Testimonials"], ["#about", "About"],
-        ["#work", "Work"], ["#stage", "Rooms"], ["#code", "Code & writing"],
-        ["#lineage", "GEO graph"], ["#faq", "FAQ"], ["#contact", "Contact"]
+        ["#work", "Work"], ["#proof", "Proof & ladder"], ["section.moonband", "Testimonials"],
+        ["#stage", "Rooms"], ["#code", "Code & writing"], ["#about", "About"],
+        ["#faq", "FAQ"], ["#lineage", "GEO graph"], ["#contact", "Contact"]
       ];
       const state = new Map();
       SECTIONS.forEach(([sel, name], index) => {
@@ -2823,7 +3053,7 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;dirty=true
         if (el) state.set(el, { name, index, ms: 0, total: 0, since: null, inBand: false, read: false });
       });
       const secOf = el => {
-        let s = el.closest("section");
+        let s = el.closest("section, .fold");
         while (s && !state.has(s)) s = s.parentElement && s.parentElement.closest("section");
         if (s) return state.get(s).name;
         if (el.closest("header.bar")) return "Header";

@@ -7,6 +7,7 @@ const ASSET_HOST = "us-assets.i.posthog.com";
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/forecast.json") return forecast(request, ctx);
     if (url.pathname === RELAY || url.pathname.startsWith(RELAY + "/")) {
       return relay(request, url, ctx);
     }
@@ -50,4 +51,39 @@ async function relay(request, url, ctx) {
     body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
     redirect: "manual",
   });
+}
+
+// Fixed sites only. Keep visitors' network details out of upstream requests.
+// Order matches the four city pins, then the Southern Alps near Aoraki.
+const sites = [[-36.85,174.76],[-41.29,174.78],[-43.53,172.64],[-45.03,168.66],[-43.6,170.14]];
+async function forecast(request, ctx) {
+  if (request.method !== "GET") return new Response(null, {status:405});
+  const key = new Request(new URL("/forecast.json", request.url));
+  const cache = caches.default;
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const results = await Promise.allSettled(sites.map(async ([lat, lon]) => {
+    const url = new URL("https://api.met.no/weatherapi/locationforecast/2.0/compact");
+    url.search = new URLSearchParams({lat,lon});
+    const response = await fetch(url, {
+      headers: {"User-Agent":"PeterManginMap/1.0 https://www.petermangin.co.nz/"},
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) throw Error("Forecast unavailable");
+    if (response.status === 203) console.warn("MET forecast API version deprecated");
+    const {properties} = await response.json();
+    const hour = properties.timeseries.find(row => Math.abs(Date.parse(row.time) - Date.now()) < 3600000 && Date.parse(row.time) <= Date.now());
+    const temp = hour?.data.instant.details.air_temperature;
+    const symbol = hour?.data.next_1_hours?.summary.symbol_code || hour?.data.next_6_hours?.summary.symbol_code;
+    if (!Number.isFinite(temp) || !symbol) throw Error("Incomplete forecast");
+    return {temp:Math.round(temp), symbol:symbol.split("_")[0], time:hour.time};
+  }));
+  const rows = results.map(result => result.value ?? null);
+  const available = rows.some(Boolean);
+  const response = Response.json(rows, {
+    status:available ? 200 : 503,
+    headers:{"Cache-Control":available ? "public, max-age=900, s-maxage=3600" : "no-store"}
+  });
+  if (available) ctx.waitUntil(cache.put(key, response.clone()));
+  return response;
 }
