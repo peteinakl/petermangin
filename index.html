@@ -1270,6 +1270,32 @@
       .tile--xl, .tile--wide { grid-area: auto; grid-column: auto; }
       .bento { grid-auto-rows: auto; }
     }
+    .hero .intro, .hero .map, .hero .snd, .sky-rail { transition: opacity .38s ease; }
+    .bar { transition: opacity .38s ease, background-color .3s, box-shadow .3s; }
+    @media (max-width:820px) { .travelling .hero .pinwrap:last-child { visibility:hidden; } }
+    .travelling :is(.hero .intro,.hero .map,.hero .snd,.bar,.sky-rail,.hudsec) { opacity: 0; pointer-events: none; }
+    .travelling .hero .map * { pointer-events: none; }
+    .travelling .world { cursor: zoom-out; }
+    @media (max-width:820px) {
+      .travelling .hero :is(.intro,.map,.snd), .travelling .bar { opacity: 1; pointer-events: auto; }
+      .travelling .hero .map * { pointer-events: auto; }
+    }
+    .film-open { display:none; margin-top:1rem; }
+    .film-ready .film-open { display:inline-flex; }
+    html:has(.film[open]) { overflow:hidden; }
+    .film { position:fixed; inset:0; margin:0; padding:0; border:0; width:100%; height:100%; max-width:none; max-height:none; overflow:hidden; background:#100f30; color:var(--night); }
+    .film canvas { position:absolute; inset:0; width:100%; height:100%; }
+    .film__end { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:6vw; opacity:0; }
+    .film__end h2 { font:700 min(6.3vw,11vh)/.95 var(--font); max-width:10ch; letter-spacing:-.055em; }
+    .film__end p { font:500 min(2.45vw,4vh)/1.2 var(--font); margin:2.5vh 0 4vh; }
+    .film__end a { font-size:clamp(1rem,1.5vw,1.5rem); }
+    .film__controls { display:flex; position:absolute; top:1rem; right:1rem; gap:.5rem; }
+    .film__controls button { padding:.55rem 1rem; border-radius:99px; border:none; color:var(--moon); background:#17153bcc; font:600 .94rem var(--font); cursor:pointer; }
+    @media (orientation:portrait) {
+      .film__end { align-items:center; text-align:center; justify-content:flex-end; padding:0 2vw 14vh; }
+      .film__end h2 { font-size:min(9vw,6vh); }
+      .film__end p { font-size:min(5vw,3vh); margin:1.5vh 0 2vh; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1690,11 +1716,6 @@
           <h3 class="talk__title">AI, Measurement, Privacy &amp; Data Group</h3>
           <p class="talk__kind">Member · NZMA thought leadership group &amp; synthetic data / privacy roundtables</p>
         </li>
-        <li class="talk">
-          <span class="talk__date mono">2024 · Panel</span>
-          <h3 class="talk__title">AI &amp; Your Business · The Icehouse</h3>
-          <p class="talk__kind">Panellist at NZBusiness magazine's generative AI event for NZ SMEs</p>
-        </li>
       </ol>
     </section>
 
@@ -1891,6 +1912,7 @@
         <h2 class="sh__h">It’s morning in Aotearoa.</h2>
         <p class="daybreak__question">What shall we build today?</p>
         <a class="btn btn--ink" href="mailto:hello@aiinnovisory.com">Start a conversation →</a>
+        <button type="button" class="btn btn--inkline film-open" aria-haspopup="dialog"><span aria-hidden="true">▷</span> Watch the sunrise</button>
       </header>
       <canvas class="sunrise" aria-hidden="true"></canvas>
       <a class="contact__mail" href="mailto:hello@aiinnovisory.com">hello@aiinnovisory.com</a>
@@ -1951,6 +1973,18 @@
     <svg class="sky-rail__icon sky-rail__icon--sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.1 3.1l1.4 1.4M11.5 11.5l1.4 1.4M12.9 3.1l-1.4 1.4M4.5 11.5l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
   </nav>
 
+  <dialog class="film" aria-label="Daybreak over Aotearoa">
+    <canvas aria-hidden="true"></canvas>
+    <div class="film__end" inert>
+      <h2>It’s morning in Aotearoa.</h2>
+      <p>What shall we build today?</p>
+      <a class="btn btn--ink" href="mailto:hello@aiinnovisory.com">Start a conversation →</a>
+    </div>
+    <div class="film__controls">
+      <button type="button" data-replay>Replay</button>
+      <button type="button" data-close autofocus>Close ×</button>
+    </div>
+  </dialog>
   <!-- ⌘K Quick-Jump & Entity Command Palette -->
   <dialog class="cmd-modal" data-cmd-modal aria-label="Quick navigation and entity commands">
     <div class="cmd-box">
@@ -2307,11 +2341,15 @@ const CL=[[178.6,-39.3,.8],[178.1,-39.85,1.15],[177.6,-40.4,1.35],[177.1,-40.95,
 function clouds(t){for(const[x,y,r]of CL){const dr=reduced?0:Math.sin(t*.07+x)*1.1,p=P(x+dr,y,5),s=a*r;
  if(TH.cloud.stroke){g.strokeStyle=TH.cloud.stroke;g.lineWidth=TH.cloud.sw*2;for(const[m,n,o]of PUFF){g.beginPath();g.arc(p[0]+m*s,p[1]+n*s,o*s,0,7);g.stroke()}}
  for(const[m,n,o]of PUFF)circ([p[0]+m*s,p[1]+n*s],o*s,TH.cloud.fill)}}
-function satellite(t=0){const u=reduced?.5:.5+(mob?.12:.3)*Math.sin(satClock*.07),A=mob?[W*.1,H*.34]:[W*.46,H*.25],B=mob?[W*.95,H*.3]:[W*.97,H*.21],q=mob?W*.52:W*.72,w=mob?H*.06:H*.08,S2=TH.sat;
+function satellite(t=0,view=null){const u=reduced?.5:.5+(mob?.12:.3)*Math.sin(satClock*.07),A=mob?[W*.1,H*.34]:[W*.46,H*.25],B=mob?[W*.95,H*.3]:[W*.97,H*.21],q=mob?W*.52:W*.72,w=mob?H*.06:H*.08,S2=TH.sat;
  g.setLineDash([2,7]);g.strokeStyle=S2.orbit;g.lineWidth=1.3;g.beginPath();g.moveTo(A[0],A[1]);g.quadraticCurveTo(q,w,B[0],B[1]);g.stroke();g.setLineDash([]);
- const f=(p,r,c)=>(1-u)*(1-u)*p+2*u*(1-u)*r+u*u*c,x=f(A[0],q,B[0]),y=f(A[1],w,B[1]);g.fillStyle=S2.body;g.fillRect(x-3,y-3,6,6);g.fillStyle=S2.panel;g.fillRect(x-13,y-2,8,4);g.fillRect(x+5,y-2,8,4);
+ const f=(p,r,c)=>(1-u)*(1-u)*p+2*u*(1-u)*r+u*u*c,space=view?.space||0,
+ x=mix(f(A[0],q,B[0]),W*(.35+.08*(view?.hold||0)),space),y=mix(f(A[1],w,B[1]),H*.32,space);
+ g.save();g.translate(x,y);g.scale(1+space*2.4,1+space*2.4);g.translate(-x,-y);g.fillStyle=S2.body;g.fillRect(x-3,y-3,6,6);g.fillStyle=S2.panel;g.fillRect(x-13,y-2,8,4);g.fillRect(x+5,y-2,8,4);g.restore();
  const lab=WRAPS[4];lab.style.left=x+"px";lab.style.top=(cv.offsetTop+y-9)+"px";
- if(active===4){const[d,e]=CARDS[4].at,k=P(d+.5,e+.5,T[d][e].h+1.1);g.setLineDash([5,5]);g.strokeStyle=S2.beam;g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(k[0],k[1]);g.stroke();g.setLineDash([]);
+ if(active===4){const[d,e]=CARDS[4].at,k=P(d+.5,e+.5,T[d][e].h+1.1);
+ if(view){k[0]=k[0]*view.scale+view.dx;k[1]=k[1]*view.scale+view.dy}
+ g.setLineDash([5,5]);g.strokeStyle=S2.beam;g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(k[0],k[1]);g.stroke();g.setLineDash([]);
   if(!reduced){for(let m=0;m<3;m++){const p=(t*.85+m/3)%1,px=x+(k[0]-x)*p,py=y+(k[1]-y)*p;circ([px,py],2.6,"#FFB65C")}}}}
 const STARS=Array.from({length:150},(_,i)=>[hash(i,1,5),hash(i,2,6),.5+hash(i,3,7)*1.1,.35+hash(i,4,8)*.6]);
 // Auckland sky. J2000 right ascension (hours) and declination (degrees).
@@ -2384,7 +2422,7 @@ function updateWeatherLabel(){
   hero.querySelector("[data-credit]").hidden=!weather.some(Boolean);
 }
 async function refreshForecast(){
-  if(!inView||document.hidden||Date.now()<nextForecast)return;
+  if(location.protocol==="file:"||!inView||document.hidden||Date.now()<nextForecast)return;
   nextForecast=Date.now()+900000;
   try{
     const response=await fetch("/forecast.json",{signal:AbortSignal.timeout(7500)});
@@ -2456,7 +2494,7 @@ function sky(t=0){g.fillStyle=TH.bg;g.fillRect(0,0,W,H);
  if(TH.stars){for(let i=0;i<STARS.length;i++){const[u,v,r,al]=STARS[i],tw=reduced?al:al*(.78+.22*Math.sin(t*1.8+i));g.fillStyle=`rgba(246,235,213,${tw.toFixed(3)})`;g.fillRect(u*W,v*H,r,r)}
   drawSkyDetail()}
  if(!reduced&&!mob){const cyc=(t+34)%47;if(cyc<1.15){const p=cyc/1.15,sx=W*(.36+p*.18),sy=H*(.08+p*.14),G=g.createLinearGradient(sx,sy,sx-48,sy-36);G.addColorStop(0,"rgba(255,182,92,0.85)");G.addColorStop(1,"rgba(255,182,92,0)");line([sx-48,sy-36],[sx,sy],G,1.8);circ([sx,sy],2,"#F6EBD5")}
-  if(active===3||active===4){g.save();g.globalCompositeOperation="lighter";for(let k=0;k<3;k++){const ay=H*(.73+k*.04),G=g.createLinearGradient(W*.25,ay-55,W*.25,ay+35);G.addColorStop(0,"rgba(127,166,255,0)");G.addColorStop(.5,k===1?"rgba(244,143,177,0.14)":"rgba(59,117,114,0.18)");G.addColorStop(1,"rgba(23,21,59,0)");g.fillStyle=G;g.beginPath();g.moveTo(W*.18,ay+35);for(let u=0;u<=12;u++){const x=W*(.18+u*.038),y=ay+Math.sin(u*.7+t*1.1+k)*14;g.lineTo(x,y)}g.lineTo(W*.64,ay+35);g.closePath();g.fill()}g.restore()}}
+  if(!shot&&(active===3||active===4)){g.save();g.globalCompositeOperation="lighter";for(let k=0;k<3;k++){const ay=H*(.73+k*.04),G=g.createLinearGradient(W*.25,ay-55,W*.25,ay+35);G.addColorStop(0,"rgba(127,166,255,0)");G.addColorStop(.5,k===1?"rgba(244,143,177,0.14)":"rgba(59,117,114,0.18)");G.addColorStop(1,"rgba(23,21,59,0)");g.fillStyle=G;g.beginPath();g.moveTo(W*.18,ay+35);for(let u=0;u<=12;u++){const x=W*(.18+u*.038),y=ay+Math.sin(u*.7+t*1.1+k)*14;g.lineTo(x,y)}g.lineTo(W*.64,ay+35);g.closePath();g.fill()}g.restore()}}
  if(!reduced && (t+72)%157<1.6){
    for(let i=0;i<4;i++){
      const u=((t+72)%157-i*.23)/.85;
@@ -2493,16 +2531,136 @@ function drawHoverRoute(t){
  g.strokeStyle=d>19?"#7FA6FF":"#FFB65C";g.lineWidth=1.2;g.stroke();
  g.fillStyle="#F6EBD5";g.fillText(modeLabel,lx+7,ly+13);
  g.restore()}
-function draw(t){if(mob){ox=W/2-(me.sx-me.sy)*a;oy=H*.64-(me.sx+me.sy+1)*a/2}
- g=main;g.setTransform(dpr,0,0,dpr,0,0);sky(t);g.drawImage(layer,ox-lox,oy-loy,lw,lh);
- life(reduced?6:t);
- drawHoverRoute(t);
- blades(reduced?1:t);figure(t);if(!(me.mode==="hover"&&me.k>.2))occluders(t);lamp(t);
- satellite(t);clouds(t);localWeather(reduced?0:t)}
+// The view transform never changes the walkable grid or its cached projection.
+const smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+const mix=(x,y,p)=>x+(y-x)*p;
+let shot=null;
+function endShot(){
+  shot=null;
+  document.body.classList.remove("travelling");
+  dirty=true;
+}
+function startShot(i){
+  if(reduced)return;
+  if(!mob&&scrollY>0)window.scrollTo({top:0,behavior:"instant"});
+  hover=hoverRoute=null;
+  shot={i,start:performance.now()/1000,landed:null};
+  document.body.classList.add("travelling");
+}
+cv.addEventListener("click",e=>{
+  if(shot){e.stopImmediatePropagation();endShot()}
+},true);
+addEventListener("keydown",e=>{
+  if(shot&&["Escape","Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))endShot();
+});
+addEventListener("scroll",()=>{if(shot&&!mob&&scrollY>80)endShot()},{passive:true});
+function camera(t){
+  if(!shot)return null;
+  if(!me.route.length&&shot.landed===null)shot.landed=t;
+  const age=t-shot.start, hold=shot.landed===null?0:t-shot.landed;
+  const south=shot.i===3,orbit=shot.i===4;
+  const duration=south?8.6:orbit?4.5:2.8;
+  if(hold>=duration){endShot();return null}
+  const weight=smooth(age/1.05)*smooth((duration-hold)/1.15);
+  const wide=south?smooth((hold-.55)/2.7):0;
+  const space=orbit?smooth(hold/1.7):0;
+  const close=mob?1.65:2.5;
+  const B=landBounds;
+  const whole=Math.min(W*.83/((B.u1-B.u0)*a),H*.72/((B.v1-B.v0)*a));
+  const zoom=mix(mix(1.32,close,smooth(hold/1.35)),south?(mob?1:whole):.83,wide+space);
+  const scale=mix(1,zoom,weight);
+  const [x,y]=P(me.sx+.5,me.sy+.5,me.sz);
+  const pan=mob?0:wide;
+  const focusX=mix(x,ox+(B.u0+B.u1)*a/2,pan);
+  const focusY=mix(y,oy+(B.v0+B.v1)*a/2,pan);
+  return {i:shot.i,scale,dx:weight*(W*(.5-(mob?.15:0)*wide)-focusX*zoom),
+    dy:weight*(H*(.58+(mob?.16:.025)*wide+.18*space)-focusY*zoom),
+    light:weight*(south?smooth(hold/1.6):0),space:space*weight,hold,weight};
+}
+
+// Paint the star field once. A small translucent canvas carries the moving curtains.
+const firmament=document.createElement("canvas"),veil=document.createElement("canvas");
+veil.width=800;veil.height=360;
+function nightSky(t,view){
+  if(!view)return;
+  const intensity=Math.max(view.light,view.space);
+  if(!intensity)return;
+  if(firmament.width!==W||firmament.height!==H){
+    firmament.width=W;firmament.height=H;
+    const c=firmament.getContext("2d");
+    const sky=c.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,"#03051a");sky.addColorStop(.65,"#100f36");sky.addColorStop(1,"#242057");
+    c.fillStyle=sky;c.fillRect(0,0,W,H);
+    for(let j=0;j<2600;j++){
+      const x=hash(j,2)*W,y=hash(j,7)*H,r=hash(j,3)**6*1.6+.5;
+      c.globalAlpha=.15+hash(j,8)*.8;
+      c.fillStyle=j%3?"#dae4ff":"#ffe7cc";c.fillRect(x,y,r,r);
+      if(j%113===0){c.fillRect(x-2,y,5,.8);c.fillRect(x,y-2,.8,5)}
+    }
+  }
+  g.save();g.globalAlpha=intensity;g.drawImage(firmament,0,0);
+  if(view.light){
+    const c=veil.getContext("2d");
+    c.clearRect(0,0,800,360);
+    c.globalCompositeOperation="lighter";
+    for(let k=0;k<3;k++){
+      const colors=["103,102,255","229,84,203","53,244,195"];
+      const gradient=c.createLinearGradient(0,-1,0,.25);
+      for(const [s,alpha] of [[0,0],[.4,.13],[.7,.45],[.79,.85],[.82,.35],[1,0]])
+        gradient.addColorStop(s,"rgba("+colors[k]+","+alpha+")");
+      c.fillStyle=gradient;
+      for(let x=0;x<800;x++){
+        const u=x/800, f=6*u+t*.32+k*.84;
+        const y=100+32*k+39*Math.sin(f)+16*Math.sin(2.65*f-t*.56)+6*Math.sin(f*5.2);
+        const h=90+62*(.5+.5*Math.sin(f*1.6))+29*hash(x,k);
+        c.globalAlpha=(.34+.28*vn(x*.09,t*.36+k)+.18*Math.sin(13*u+t*.32+k))*(k===2?1:.68);
+        c.setTransform(1,0,-h*.18,h,x,y);
+        c.fillRect(0,-1,1.25,1.25);
+      }
+      c.resetTransform();
+    }
+    g.globalCompositeOperation="lighter";g.drawImage(veil,0,0,W,H*.87);
+    const p=(view.hold-4.1)/1.1;
+    if(p>0&&p<1){
+      const x=W*(.82-.5*p),y=H*(.08+.35*p);
+      const tail=g.createLinearGradient(x,y,x+W*.14,y-H*.098);
+      tail.addColorStop(0,"#fff8d2");tail.addColorStop(1,"#ffc99000");
+      g.globalAlpha=Math.sin(p*Math.PI);line([x,y],[x+W*.14,y-H*.098],tail,2.5);circ([x,y],3,"#fff");
+    }
+  }
+  g.restore();
+}
+function snow(t,intensity){
+  if(!intensity)return;
+  g.save();
+  for(let i=0;i<160;i++){
+    const p=(hash(i,34)+t*(.12+.1*hash(i,25)))%1;
+    g.globalAlpha=intensity*Math.sin(p*Math.PI)*.85;
+    circ([W*(hash(i,24)*.88+.025*Math.sin(t+i)),H*(.41+p*.53)],.6+hash(i,4)*1.4,"#fcfdff");
+  }
+  g.restore();
+}
+function draw(t){
+  if(mob){ox=W/2-(me.sx-me.sy)*a;oy=H*.64-(me.sx+me.sy+1)*a/2}
+  const view=camera(t);
+  g=main;g.setTransform(dpr,0,0,dpr,0,0);sky(t);nightSky(t,view);
+  g.save();
+  if(view){g.translate(view.dx,view.dy);g.scale(view.scale,view.scale)}
+  g.drawImage(layer,ox-lox,oy-loy,lw,lh);
+  if(!view)life(reduced?6:t);
+  if(!view)drawHoverRoute(t);
+  blades(reduced?1:t);figure(t);if(!(me.mode==="hover"&&me.k>.2))occluders(t);lamp(t);
+  if(!view){clouds(t);localWeather(reduced?0:t)}
+  g.restore();
+  if(!view||view.i===4||view.weight<1){
+    g.save();g.globalAlpha=view&&view.i!==4?1-view.weight:1;satellite(t,view);g.restore();
+  }
+  if(view)snow(t,view.light);
+}
 function go(x,y){const s0=[Math.round(me.x),Math.round(me.y)],d=Math.hypot(x-me.x,y-me.y);
  if(reduced){if(blocked(x,y))return;me.x=me.sx=x;me.y=me.sy=y;const c=at(x,y);me.sz=c&&c.k!=="s"?c.h:0;me.route=[];me.mode="walk";me.k=0;arrive();sfx.unlock();const pi=CARDS.findIndex(q=>q.at[0]===x&&q.at[1]===y);if(pi>=0)sfx.place(pi);dirty=true;return}
  sfx.unlock();if(d>19){me.mode="hover";me.route=[[x,y]];me.trail=[];me.onSea=false;sfx.ride("hover");dirty=true;return}
- const r=path(s0,[x,y]);if(!r)return;me.route=r.slice(1);me.mode=d>5?"skate":"walk";sfx.ride(me.mode==="skate"?"skate":null);dirty=true}
+ const r=path(s0,[x,y]);if(!r){me.mode="hover";me.route=[[x,y]];me.trail=[];sfx.ride("hover");dirty=true;return}me.route=r.slice(1);me.mode=d>5?"skate":"walk";sfx.ride(me.mode==="skate"?"skate":null);dirty=true}
 const secrets=[
   [kiwiHome,"A kiwi in the bush",true],
   [nearestLand(172.78,-34.56),"Cape Rēinga · Two seas meet",false],
@@ -2520,8 +2678,8 @@ function pick(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left-ox,my=e.
 for(const[e,v]of[["pointerenter",true],["pointerleave",false],["focusin",true],["focusout",false]])WRAPS[4].addEventListener(e,()=>{satHold=v});
 cv.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const p=pick(e);if(String(p)!==String(hover)){hover=p;hoverRoute=p&&!me.route.length&&Math.hypot(p[0]-me.x,p[1]-me.y)<=19?path([Math.round(me.x),Math.round(me.y)],p):null;dirty=true}});
 cv.addEventListener("pointerleave",()=>{hover=null;hoverRoute=null;dirty=true});
-cv.addEventListener("click",e=>{const p=pick(e);if(p)go(p[0],p[1])});
-cv.addEventListener("keydown",e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();const X=Math.round(me.x)+d[0],Y=Math.round(me.y)+d[1];if(!blocked(X,Y)&&!me.route.length){sfx.unlock();sfx.ride(null);me.mode="walk";me.route=[[X,Y]];dirty=true}});
+cv.addEventListener("click",e=>{const p=pick(e);if(p){go(p[0],p[1]);if(p[0]===CARDS[3].at[0]&&p[1]===CARDS[3].at[1])startShot(3)}});
+cv.addEventListener("keydown",e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();const X=Math.round(me.x)+d[0],Y=Math.round(me.y)+d[1];if(!blocked(X,Y)&&!me.route.length){sfx.unlock();sfx.ride(null);me.mode="walk";me.route=[[X,Y]];if(X===CARDS[3].at[0]&&Y===CARDS[3].at[1])startShot(3);dirty=true}});
 function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;
  if(!inView||!ready){setTimeout(()=>requestAnimationFrame(loop),200);return}
  if(!satHold)satClock+=dt;
@@ -2531,7 +2689,7 @@ function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;
  if(!reduced||dirty){draw(t);dirty=false}
  reduced?setTimeout(()=>requestAnimationFrame(loop),200):requestAnimationFrame(loop)}
 addEventListener("resize",()=>{if(ready){layout();landmarks()}});
-new IntersectionObserver(([e])=>{inView=e.isIntersecting;dirty=true;if(inView)refreshForecast();inView?sfx.resume():sfx.pause()}).observe(cv);
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(!inView)endShot();dirty=true;if(inView)refreshForecast();inView?sfx.resume():sfx.pause()}).observe(cv);
 const LM={about:"road",innovisory:"hq",proof:"stairs",stage:"theatre",code:"workshop"};
 const LAMP="#FFC56E",MOONC="#F6EBD5",STONE="#4A4870";
 function lampGlow(p,r,al=.5){g.globalCompositeOperation="lighter";const G=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);G.addColorStop(0,`rgba(255,178,90,${al})`);G.addColorStop(1,"rgba(255,178,90,0)");g.fillStyle=G;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.globalCompositeOperation="source-over"}
@@ -2564,6 +2722,122 @@ function setupDaybreak(){
     house:["#b47263","#78869e","#ac7769","#697b98"],tower:"#63567a",accent:"#fff4c5",
     tree:{...LOOKS.night.tree,pine:["#286563","#337c69"],poh:["#38765c","#4b946b"]},
     t:{...LOOKS.night.t,b:["#f5d3a0","#d7ac92","#a28285"],n:["#fff8e6","#c9c3cd","#9797bc"]}};
+  function homecoming(progress){
+      blades(progress*3);
+      for(const {at:[u,v]} of CARDS.slice(0,4)){
+        const foot=P(u+.9,v+.85,1),head=[foot[0],foot[1]-a*.85];
+        line(foot,head,"#62526b",1.5);
+        const lit=progress<.65;
+        circ(head,2,lit?"#fffce2":"#62526b");
+        if(lit)lampGlow(head,a*2.5,.9*(1-progress/.65));
+      }
+      const walk=clamp(progress*1.25)*(homePath.length-1);
+      const step=Math.floor(walk),[x0,y0]=homePath[step],[x1,y1]=homePath[step+1]||START;
+      me={x:x0,y:y0,sx:x0+(x1-x0)*(walk-step),sy:y0+(y1-y0)*(walk-step),
+        sz:at(x0,y0).h,mode:"walk",k:0,route:step<homePath.length-1?[START]:[]};
+      figure(progress*4);
+  }
+// The full-window encore uses the same terrain and walk home as the contact section.
+const film=document.querySelector(".film");
+const endTitle=film.querySelector(".film__end");
+const encore=film.querySelector("canvas");
+const encoreCtx=encore.getContext("2d");
+let filmStart=null,filmFrame=0;
+const colours=[
+  [[7,8,31],[32,27,75]],[[32,25,80],[107,79,153]],
+  [[103,88,164],[245,155,139]],[[231,126,120],[255,199,131]],
+  [[255,178,117],[255,223,162]],[[255,196,151],[255,237,195]]
+];
+function paintFilm(ms){
+  filmFrame=0;
+  if(!film.open)return;
+  if(filmStart===null)filmStart=ms;
+  const p=reduced?1:clamp((ms-filmStart)/10500);
+  const w=encore.clientWidth,h=encore.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(!w||!h)return;
+  if(encore.width!==Math.round(w*d)||encore.height!==Math.round(h*d)){
+    encore.width=Math.round(w*d);encore.height=Math.round(h*d);
+  }
+  const c=encoreCtx;
+  c.setTransform(d,0,0,d,0,0);
+  const key=p*(colours.length-1),i=Math.min(Math.floor(key),colours.length-2);
+  const bg=c.createLinearGradient(0,0,0,h);
+  for(const stop of [0,1]){
+    const rgb=colours[i][stop].map((v,j)=>Math.round(mix(v,colours[i+1][stop][j],key-i)));
+    bg.addColorStop(stop,"rgb("+rgb.join(",")+")");
+  }
+  c.fillStyle=bg;c.fillRect(0,0,w,h);
+  c.globalAlpha=1-smooth(p/.49);
+  c.fillStyle="#fff5da";
+  for(const [x,y,r] of STARS)c.fillRect(x*w,y*h,r,r);
+  c.fillRect(w*(.2+p*.8)-4,h*(.22-.22*p),8,8);
+  c.fillStyle="#f8b367";
+  for(const dx of [-15,6])c.fillRect(w*(.2+p*.8)+dx,h*(.22-.22*p)+1,9,6);
+  c.globalAlpha=1;
+  const reveal=smooth((p-.57)/.32),portrait=h>w;
+  const span=mix(.84,portrait?.91:.53,reveal)*w;
+  const height=mix(.72,portrait?.36:.73,reveal)*h;
+  const x=w*mix(.5,portrait?.5:.7,reveal),y=h*mix(.55,portrait?.27:.55,reveal);
+  const sunX=x-span*.11,sunY=y+height*mix(.25,-.31,smooth((p-.13)/.63));
+  const radius=Math.min(span,height)*.13;
+  const halo=c.createRadialGradient(sunX,sunY,0,sunX,sunY,radius*3.4);
+  halo.addColorStop(0,"#fff8c2");halo.addColorStop(.32,"#ffed9fcd");halo.addColorStop(1,"#ffb87700");
+  c.globalAlpha=smooth((p-.13)/.35);
+  for(const [r,fill] of [[radius*3.4,halo],[radius,"#fffbe2"]]){
+    c.fillStyle=fill;c.beginPath();c.arc(sunX,sunY,r,0,Math.PI*2);c.fill();
+  }
+  c.globalAlpha=1;
+  const saved=[g,TH,a,ox,oy,me];
+  try{
+    g=c;
+    const B=landBounds;
+    a=Math.min(span/(B.u1-B.u0),height/(B.v1-B.v0));
+    ox=x-(B.u0+B.u1)*a/2;oy=y-(B.v0+B.v1)*a/2;
+    const day=smooth((p-.22)/.45);
+    const baseScale=saved[2],ratio=a/baseScale;
+    if(day<1)g.drawImage(layer,ox-lox*ratio,oy-loy*ratio,lw*ratio,lh*ratio);
+    if(day>0){
+      if(!morning.width){
+        const keep=[g,ox,oy,a];
+        a=baseScale;ox=lox;oy=loy;TH=daylight;
+        const resolution=Math.min(layer.width/lw,1.25);
+        morning.width=Math.round(lw*resolution);morning.height=Math.round(lh*resolution);
+        g=morning.getContext("2d");g.scale(resolution,resolution);renderTerrain();
+        [g,ox,oy,a]=keep;
+      }
+      g.globalAlpha=day;g.drawImage(morning,ox-lox*ratio,oy-loy*ratio,lw*ratio,lh*ratio);g.globalAlpha=1;
+    }
+    TH=daylight;
+    homecoming(p);
+    c.globalAlpha=smooth((p-.46)/.14);
+    for(let j=0;j<4;j++){
+      const X=x+span*(-.61+.25*p+.05*j),Y=y-height*(.17+.045*j);
+      const flap=4*Math.cos(j+p*51);
+      line([X-6,Y-flap],[X,Y],"#755572",1.8);line([X,Y],[X+6,Y-flap],"#755572",1.8);
+    }
+    c.globalAlpha=1;
+  }finally{[g,TH,a,ox,oy,me]=saved}
+  const fade=smooth((p-.74)/.24);
+  endTitle.style.opacity=fade;
+  endTitle.style.transform="translateY("+((1-fade)*20)+"px)";
+  endTitle.inert=fade<.85;
+  if(p<1)queueFilm();
+}
+const morning=document.createElement("canvas");
+morning.width=0;
+function queueFilm(){if(!filmFrame&&film.open)filmFrame=requestAnimationFrame(paintFilm)}
+function replay(){
+  endShot();
+  filmStart=null;
+  if(!film.open)film.showModal();
+  queueFilm();
+}
+document.querySelector(".film-open").addEventListener("click",replay);
+film.querySelector("[data-replay]").addEventListener("click",replay);
+film.querySelector("[data-close]").addEventListener("click",()=>film.close());
+film.addEventListener("close",()=>{morning.width=0;filmStart=null});
+addEventListener("resize",()=>{morning.width=0;queueFilm()});
+document.body.classList.add("film-ready");
   let visible=false,frame=0,began=null;
   function paint(ms){
     frame=0;
@@ -2593,19 +2867,7 @@ function setupDaybreak(){
         line([X,Y],[X+w*(.03+.11*hash(i,5)),Y],"#fff8df88",i%3+1);
       }
       g.drawImage(island,0,0,w,h);
-      blades(progress*3);
-      for(const {at:[u,v]} of CARDS.slice(0,4)){
-        const foot=P(u+.9,v+.85,1),head=[foot[0],foot[1]-a*.85];
-        line(foot,head,"#62526b",1.5);
-        const lit=progress<.65;
-        circ(head,2,lit?"#fffce2":"#62526b");
-        if(lit)lampGlow(head,a*2.5,.9*(1-progress/.65));
-      }
-      const walk=clamp(progress*1.25)*(homePath.length-1);
-      const step=Math.floor(walk),[x0,y0]=homePath[step],[x1,y1]=homePath[step+1]||START;
-      me={x:x0,y:y0,sx:x0+(x1-x0)*(walk-step),sy:y0+(y1-y0)*(walk-step),
-        sz:at(x0,y0).h,mode:"walk",k:0,route:step<homePath.length-1?[START]:[]};
-      figure(progress*4);
+      homecoming(progress);
       for(let i=0;i<3;i++){
         const X=w*(.12+i*.046+.12*progress),Y=h*(.27-.04*i)+3*Math.sin(i+progress*8);
         const flap=3*Math.cos(i+progress*25);
@@ -2626,7 +2888,7 @@ function setupDaybreak(){
 const start=()=>{hero.classList.remove("world-wait");hero.classList.add("world-on");ready=true;layout();landmarks();requestAnimationFrame(loop)};
 start();
 setupDaybreak();
-return {goTo(i){const[x,y]=CARDS[i].at;go(x,y)},setActive(i){active=i;updateWeatherLabel();dirty=true},redrawLandmarks(){lmW=0;landmarks()}};
+return {goTo(i){const[x,y]=CARDS[i].at;go(x,y);startShot(i)},setActive(i){active=i;updateWeatherLabel();dirty=true},redrawLandmarks(){lmW=0;landmarks()}};
     };
     // The map is built after first paint, so it never holds up the page.
     hero.classList.add("world-wait");
