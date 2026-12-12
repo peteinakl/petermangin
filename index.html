@@ -2328,11 +2328,13 @@ const CL=[[178.6,-39.3,.8],[178.1,-39.85,1.15],[177.6,-40.4,1.35],[177.1,-40.95,
 function clouds(t){for(const[x,y,r]of CL){const dr=reduced?0:Math.sin(t*.07+x)*1.1,p=P(x+dr,y,5),s=a*r;
  if(TH.cloud.stroke){g.strokeStyle=TH.cloud.stroke;g.lineWidth=TH.cloud.sw*2;for(const[m,n,o]of PUFF){g.beginPath();g.arc(p[0]+m*s,p[1]+n*s,o*s,0,7);g.stroke()}}
  for(const[m,n,o]of PUFF)circ([p[0]+m*s,p[1]+n*s],o*s,TH.cloud.fill)}}
+let satellitePosition=null;
 function satellite(t=0,view=null){const u=reduced?.5:.5+(mob?.12:.3)*Math.sin(satClock*.07),A=mob?[W*.1,H*.34]:[W*.46,H*.25],B=mob?[W*.95,H*.3]:[W*.97,H*.21],q=mob?W*.52:W*.72,w=mob?H*.06:H*.08,S2=TH.sat;
  g.setLineDash([2,7]);g.strokeStyle=S2.orbit;g.lineWidth=1.3;g.beginPath();g.moveTo(A[0],A[1]);g.quadraticCurveTo(q,w,B[0],B[1]);g.stroke();g.setLineDash([]);
  const f=(p,r,c)=>(1-u)*(1-u)*p+2*u*(1-u)*r+u*u*c,space=view?.space||0,
  x=mix(f(A[0],q,B[0]),W*(.35+.08*(view?.hold||0)),space),y=mix(f(A[1],w,B[1]),H*.32,space);
  g.save();g.translate(x,y);g.scale(1+space*2.4,1+space*2.4);g.translate(-x,-y);g.fillStyle=S2.body;g.fillRect(x-3,y-3,6,6);g.fillStyle=S2.panel;g.fillRect(x-13,y-2,8,4);g.fillRect(x+5,y-2,8,4);g.restore();
+ satellitePosition=[x,y];
  const lab=WRAPS[4];lab.style.left=x+"px";lab.style.top=(cv.offsetTop+y-9)+"px";
  if(active===4){const[d,e]=CARDS[4].at,k=P(d+.5,e+.5,T[d][e].h+1.1);
  if(view){k[0]=k[0]*view.scale+view.dx;k[1]=k[1]*view.scale+view.dy}
@@ -2538,8 +2540,8 @@ cv.addEventListener("click",e=>{
   if(shot){e.stopImmediatePropagation();endShot()}
 },true);
 addEventListener("keydown",e=>{
-  if(shot&&["Escape","Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))endShot();
-});
+  if(shot&&!e.repeat&&["Escape","Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))endShot();
+},{capture:true});
 addEventListener("scroll",()=>{if(shot&&!mob&&scrollY>80)endShot()},{passive:true});
 function camera(t){
   if(!shot)return null;
@@ -2660,13 +2662,46 @@ almanac.before(discovery);
 function arrive(){
  const secret=secrets.find(([[x,y],label,dark])=>(!dark||night)&&Math.hypot(me.x-x,me.y-y)<1.8);
  discovery.textContent=secret?"✦ "+secret[1]:"";
+ if(shot)return; // Passing a different city must not switch the destination card.
  const X=Math.round(me.x),Y=Math.round(me.y);CARDS.forEach((c,i)=>{if(Math.abs(c.at[0]-X)+Math.abs(c.at[1]-Y)<=1&&active!==i)activate(i)})}
-function pick(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left-ox,my=e.clientY-r.top-oy,u=(mx/a+2*my/a)/2,v=(2*my/a-mx/a)/2;let best=null;for(const h of[1,2]){const X=Math.floor(u+h*.36),Y=Math.floor(v+h*.36),c=at(X,Y);if(c&&c.h===h&&!blocked(X,Y))best=[X,Y]}if(!best){const X=Math.floor(u),Y=Math.floor(v);if(!blocked(X,Y))best=[X,Y]}return best}
+function visit(i){
+  activate(i);
+  go(...CARDS[i].at);
+  startShot(i);
+}
+function pick(e){
+ const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ // Include the visible landmarks above their tiles and the moving satellite.
+ if(satellitePosition&&Math.abs(px-satellitePosition[0])<=17&&Math.abs(py-satellitePosition[1])<=10)return CARDS[4].at;
+ for(const [i,{at:[x,y]}] of CARDS.entries()){
+   const [cx,cy]=P(x+.5,y+.5,T[x][y].h);
+   if(Math.abs(px-cx)<a*.76&&py<=cy+a*.32&&py>=cy-a*(i===0?3.7:1.1))return CARDS[i].at;
+ }
+ const mx=px-ox,my=py-oy,u=(mx/a+2*my/a)/2,v=(2*my/a-mx/a)/2;let best=null;for(const h of[1,2]){const X=Math.floor(u+h*.36),Y=Math.floor(v+h*.36),c=at(X,Y);if(c&&c.h===h&&!blocked(X,Y))best=[X,Y]}if(!best){const X=Math.floor(u),Y=Math.floor(v);if(!blocked(X,Y))best=[X,Y]}return best}
 for(const[e,v]of[["pointerenter",true],["pointerleave",false],["focusin",true],["focusout",false]])WRAPS[4].addEventListener(e,()=>{satHold=v});
 cv.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const p=pick(e);if(String(p)!==String(hover)){hover=p;hoverRoute=p&&!me.route.length&&Math.hypot(p[0]-me.x,p[1]-me.y)<=19?path([Math.round(me.x),Math.round(me.y)],p):null;dirty=true}});
 cv.addEventListener("pointerleave",()=>{hover=null;hoverRoute=null;dirty=true});
-cv.addEventListener("click",e=>{const p=pick(e);if(p){go(p[0],p[1]);if(p[0]===CARDS[3].at[0]&&p[1]===CARDS[3].at[1])startShot(3)}});
-cv.addEventListener("keydown",e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();const X=Math.round(me.x)+d[0],Y=Math.round(me.y)+d[1];if(!blocked(X,Y)&&!me.route.length){sfx.unlock();sfx.ride(null);me.mode="walk";me.route=[[X,Y]];if(X===CARDS[3].at[0]&&Y===CARDS[3].at[1])startShot(3);dirty=true}});
+function destinationAt(x,y){
+  return CARDS.findIndex(c=>c.at[0]===x&&c.at[1]===y);
+}
+cv.addEventListener("click",e=>{
+  const p=pick(e);
+  if(!p)return;
+  const i=destinationAt(...p);
+  if(i>=0)visit(i);
+  else go(...p);
+});
+cv.addEventListener("keydown",e=>{
+  const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(!d)return;
+  e.preventDefault();
+  if(shot&&e.repeat)return;
+  const x=Math.round(me.x)+d[0],y=Math.round(me.y)+d[1];
+  if(blocked(x,y)||me.route.length)return;
+  const i=destinationAt(x,y);
+  if(i>=0){visit(i);return}
+  sfx.unlock();sfx.ride(null);me.mode="walk";me.route=[[x,y]];dirty=true;
+});
 function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;
  if(!inView||!ready){setTimeout(()=>requestAnimationFrame(loop),200);return}
  if(!satHold)satClock+=dt;
@@ -2845,7 +2880,7 @@ function setupDaybreak(){
 const start=()=>{hero.classList.remove("world-wait");hero.classList.add("world-on");ready=true;layout();landmarks();requestAnimationFrame(loop)};
 start();
 setupDaybreak();
-return {goTo(i){const[x,y]=CARDS[i].at;go(x,y);startShot(i)},setActive(i){active=i;updateWeatherLabel();dirty=true},redrawLandmarks(){lmW=0;landmarks()}};
+return {goTo:visit,setActive(i){active=i;updateWeatherLabel();dirty=true},redrawLandmarks(){lmW=0;landmarks()}};
     };
     // The map is built after first paint, so it never holds up the page.
     hero.classList.add("world-wait");
@@ -2853,8 +2888,8 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y);startShot(i)},setActive(i){active
     requestAnimationFrame(() => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(bootWorld, { timeout: 700 }) : bootWorld()), 0));
     pinBtns.forEach((btn, i) => {
       btn.addEventListener("click", () => {
-        activate(i);
         if (world) world.goTo(i);
+        else activate(i);
         if (i !== 4 && matchMedia("(max-width: 820px)").matches) {
           document.querySelector(".cards").scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
         }
@@ -3174,8 +3209,8 @@ return {goTo(i){const[x,y]=CARDS[i].at;go(x,y);startShot(i)},setActive(i){active
         ...[["work","Full portfolio"],["faq","Frequently asked questions"],["lineage","Under the hood · GEO graph"]].map(([id,label]) => ({
           label, sub: "Explore more", run: () => { location.hash = id; openFold(); }
         })),
-        { label: "Fly Hover-Speeder to Queenstown", sub: "Hero World · Trigger southern aurora flight", run: () => { location.hash = "#top"; activate(3); if (world) world.goTo(3); } },
-        { label: "Lock LEO · 550km Satellite Telemetry Beam", sub: "Hero World · Beam data to Tekapo receiver", run: () => { location.hash = "#top"; activate(4); if (world) world.goTo(4); } },
+        { label: "Fly Hover-Speeder to Queenstown", sub: "Hero World · Trigger southern aurora flight", run: () => { location.hash = "#top"; if (world) world.goTo(3); else activate(3); } },
+        { label: "Lock LEO · 550km Satellite Telemetry Beam", sub: "Hero World · Beam data to Tekapo receiver", run: () => { location.hash = "#top"; if (world) world.goTo(4); else activate(4); } },
         { label: "Open Machine Entity Summary (/llms.txt)", sub: "GEO · View raw llmstxt.org specification", run: () => window.open("/llms.txt", "_blank") },
         { label: "Open Full Machine Dossier (/llms-full.txt)", sub: "GEO · View full RAG reference dossier", run: () => window.open("/llms-full.txt", "_blank") },
         { label: "Toggle 8-Bit Chiptune Sound Effects", sub: "Web Audio API synthesiser on/off", run: () => { const b = document.querySelector(".snd"); if (b) b.click(); } }
