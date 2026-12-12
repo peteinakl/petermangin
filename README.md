@@ -19,6 +19,10 @@ Zero-build, zero-dependency static site designed for instant edge delivery on **
 python3 -m http.server 4321
 ```
 
+## Check profile consistency
+
+Run `python3 scripts/check-profiles.py` before publishing changes to the homepage or either profile. This offline check compares the homepage, JSON-LD, profile files and sitemap. It does not query GitHub or test external link availability. Update each changed file’s date and its corresponding sitemap entry together.
+
 ## Deploy to Cloudflare Pages
 
 - **Framework preset**: `None`
