@@ -61,7 +61,7 @@ Peter Mangin has 60 public repositories on [GitHub](https://github.com/peteinakl
 
 - [consequence-engine](https://github.com/peteinakl/consequence-engine): Self-modifying accountability, calibration tracking, and version-controlled learning framework for Claude Code CLI.
 - [claude-plugins](https://github.com/peteinakl/claude-plugins): Free open skill marketplace (`ai-innovisory-base-skills`) for Claude Code and Claude Cowork.
-- [looking-up](https://github.com/peteinakl/looking-up): Real-time fullscreen GPS celestial sky canvas tracking Starlink satellites, the ISS, planets, and stars.
+- [Looking Up](https://looking-up.peter-mangin.workers.dev/) is Peter Mangin’s live sky map. It shows stars, planets and the International Space Station (ISS) above your location and lets you compare the sky with and without Starlink satellites. The source code is on GitHub at [looking-up](https://github.com/peteinakl/looking-up).
 - [ak-live](https://github.com/peteinakl/ak-live): Live Auckland public transport, flight, and weather telemetry over MapLibre GL and deck.gl.
 - [CrowdPing](https://github.com/peteinakl/CrowdPing): Zero-registration QR live workshop polling tool.
 - [ultimaiii](https://github.com/peteinakl/ultimaiii): Complete 7,000-line zero-dependency vanilla JavaScript recreation of 1983's *Ultima III: Exodus*.
@@ -70,7 +70,7 @@ Peter Mangin has 60 public repositories on [GitHub](https://github.com/peteinakl
 
 ### Interactive website
 
-Peter built [Walkable Aotearoa](https://www.petermangin.co.nz/#top) with JavaScript and Canvas 2D. Visitors can explore the map, see the southern lights over Queenstown and watch the sunrise in [Daybreak](https://www.petermangin.co.nz/#contact).
+Peter built [Walkable Aotearoa](https://www.petermangin.co.nz/#top) with JavaScript and Canvas 2D. Selecting the satellite plays a scene over Tekapo and reveals a link to the Looking Up demo. Visitors can also see the southern lights over Queenstown and watch the sunrise in [Daybreak](https://www.petermangin.co.nz/#contact).
 
 The map combines a calculated lunar phase and Auckland sky with local forecasts from MET Norway. The city visits, aurora and sunrise are animated scenes. The page supports reduced motion.
 

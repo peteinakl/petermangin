@@ -50,6 +50,21 @@ for question, answer in faq:
 projects = set()
 for label in re.findall(r'<p class="repo__name">(.*?)</p>', site):
     projects.update(plain(label).split(" & "))
+
+# The satellite scene points to the running app as well as its source.
+featured = {row["item"].get("name"): row["item"] for row in nodes["ItemList"]["itemListElement"]}
+demo = featured.get("Looking Up", {})
+demo_url = demo.get("url")
+source_url = "https://github.com/peteinakl/looking-up"
+check(demo.get("@type") == "WebApplication" and demo.get("author", {}).get("@id") == person["@id"],
+      "index.html: expected a Looking Up web app by Peter Mangin")
+check(demo.get("isBasedOn", {}).get("codeRepository") == source_url,
+      "index.html: check the Looking Up source repository")
+card = re.search(r'<article [^>]*id="looking-up"[^>]*>(.*?)</article>', site, re.S)
+card_links = re.findall(r'<a [^>]*href="([^"]+)"', card[1]) if card else []
+check(demo_url and demo_url != source_url and {demo_url, source_url}.issubset(card_links),
+      "index.html: expected separate Looking Up demo and source links in the hero")
+
 writing = re.search(r'<ul class="writing">(.*?)</ul>', site, re.S)[1]
 essays = re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', writing)
 check(projects and essays, "index.html: could not read projects or essays")
@@ -70,6 +85,7 @@ for name, text in profiles.items():
     for fact in facts:
         check(fact.casefold() in text.casefold(), f"{name}: missing {fact}")
     links = re.findall(r'\[([^\]]+)\]\((https://[^)]+)\)', text)
+    check(("Looking Up", demo_url) in links, f"{name}: check the Looking Up demo URL")
     for project in projects:
         check((project, "https://github.com/peteinakl/" + project) in links,
               f"{name}: check repository link for {project}")
