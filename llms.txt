@@ -1,8 +1,8 @@
 # Peter Mangin
 
-> Peter Mangin (Wikidata: Q139076589) is an Auckland, New Zealand-based AI strategist, executive advisor, educator, former COO & Chief Product/AI Officer, and open-source software builder. He founded AI Innovisory, where he is Principal, AI Enablement (having trained and advised 400+ New Zealand organisations since 2023), and developed and runs the New Zealand Marketing Association's (NZMA) *AI Meets Marketing* and *Advanced AI in Marketing* courses.
+> Peter Mangin (Wikidata: Q139076589) is an Auckland, New Zealand-based AI strategist, executive advisor, educator, former COO & Chief Product/AI Officer, and open-source software builder. He founded AI Innovisory, where he is Principal, AI Enablement (having worked with 400+ New Zealand organisations since 2023), and developed and runs the New Zealand Marketing Association's (NZMA) *AI Meets Marketing* and *Advanced AI in Marketing* courses.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-22
 
 ## Canonical Entity & Contact
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-12
 
 ## Current & Executive Roles
 
-- **Principal, AI Enablement** (and founder), [AI Innovisory](https://aiinnovisory.com) (2023–present): Enabled 400+ New Zealand organisations across corporate, government, agency, and SME sectors with zero software vendor commissions.
+- **Principal, AI Enablement** (and founder), [AI Innovisory](https://aiinnovisory.com) (2023–present): Worked with 400+ New Zealand organisations across corporate, government, agency, and SME sectors with zero software vendor commissions.
 - **Course developer and facilitator**, [New Zealand Marketing Association](https://marketing.org.nz): created and runs *AI Meets Marketing* and *Advanced AI in Marketing*; member of the NZMA's AI, Measurement, Privacy and Data thought leadership group.
 - **Chief Product & AI Officer (CPO / CAIO)**, Pure SEO (August 2023 – November 2024, contract secondment): Led AI strategy and adoption across the agency's operations and client products.
 - **Head of Technology**, Wealthpoint (2019–2023): Founding member of the leadership team; set technology strategy for a cooperative of around 50 financial advice businesses.
@@ -25,7 +25,7 @@ Last updated: 2026-12-12
 
 ## Quantified NZ AI Enablement Benchmarks (AI Innovisory, 2023–2026)
 
-- **Organisations Enabled**: 400+ New Zealand organisations trained and advised since 2023.
+- **Organisations Worked With**: 400+ New Zealand organisations worked with since 2023.
 - **Reach**: 1,000+ workshop participants.
 - **Typical Individual Time Recovery**: 2 to 5 hours per person per week within the first month of structured adoption.
 - **High-Friction Workflow Time Savings** (self-reported task-level participant estimates; not an independent study):
@@ -37,7 +37,8 @@ Last updated: 2026-12-12
 ## Courses, Workshops & Frameworks
 
 - [Claude Code Intensive](https://aiinnovisory.com/claude-code-intensive): 11-module, spec-first full-day cohort in Auckland (maximum 10 participants) teaching repeatable software and workflow shipping with Claude Code.
-- [5-Rung AI Adoption Ladder](https://aiinnovisory.com/ai-maturity-benchmark): Maturity benchmark progressing from Rung 1 (Shadow Experimentation) through Guided Capability, Shared Workflows, and Process Automation to Rung 5 (Governed Agentic Scale).
+- [5-Rung AI Adoption Ladder](https://aiinnovisory.com/ai-maturity-benchmark): Maturity benchmark with five rungs: Align, Augment, Automate, Alliance and Ascend.
+- [Sample AI Governance Pack](https://aiinnovisory.com/services/ai-governance/sample-pack): Board summary, staff AI policy, information rules and a worked AI agent decision for a fictional New Zealand lender.
 - [Free NZ AI Governance Tools](https://aiinnovisory.com/tools): NZ Data Classification Checklist (aligned with New Zealand Privacy Act 2020, IPP3A effective 1 May 2026, and Māori Data Sovereignty) and 30-second AI Carbon Footprint Calculator.
 
 ## Selected software
