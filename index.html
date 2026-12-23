@@ -250,7 +250,7 @@
         "review": {
           "@type": "Review",
           "author": { "@type": "Person", "name": "James Lee", "jobTitle": "CEO, FIX Eyewear & MD, Beautyspot" },
-          "reviewBody": "Peter is fantastic … We had Peter in for a one-day workshop, and it's fair to say minds were blown (in the best possible way). … Importantly, Peter is completely independent and technology-neutral — no sales pitch, just clear, practical insight."
+          "reviewBody": "Peter is completely independent and technology-neutral — no sales pitch, just clear, practical insight."
         }
       },
       {
@@ -952,37 +952,18 @@
     .press__quote blockquote { font: 500 clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem)/1.32 var(--font); letter-spacing: -0.01em; }
     .press__quote figcaption { margin-top: 0.55rem; font-size: 0.92rem; font-weight: 600; color: var(--amber); }
 
-    /* Moon band: one light section mid-page */
-    .moonband {
-      position: relative; isolation: isolate; overflow: hidden;
-      background: var(--moon); color: var(--night);
-      padding: clamp(4.5rem, 9vw, 8.5rem) var(--edge) clamp(3.5rem, 7vw, 6rem);
-    }
-    .moonband::before {
-      content: ""; position: absolute; z-index: -1; right: -7vw; top: -9vw;
-      width: clamp(16rem, 38vw, 34rem); aspect-ratio: 1; border-radius: 50%;
-      background: #EBDDBF;
-      box-shadow: 0 0 0 clamp(18px, 3vw, 44px) rgba(235, 221, 191, 0.55);
-    }
-    .moonband__fig { position: relative; max-width: 62rem; }
-    .moonband__mark {
-      display: block; height: 0.42em; margin-bottom: 0.2em;
-      font: 700 clamp(7rem, 15vw, 13rem)/1 var(--font); color: var(--advisory);
-    }
-    .moonband blockquote p {
-      font: 500 clamp(1.6rem, 0.9rem + 2.7vw, 3.3rem)/1.14 var(--font);
-      letter-spacing: -0.028em; text-wrap: balance;
-    }
-    .moonband figcaption { margin-top: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 0.15rem; font-size: 1.05rem; }
-    .moonband figcaption strong { font-size: 1.25rem; }
-    .moonband figcaption span { color: var(--ink-soft); }
-    .moonband__cta { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
-    .moonband .btn--ink:hover { box-shadow: 0 10px 30px -10px rgba(23, 21, 59, 0.7); }
-    .moonband__where {
-      margin-top: clamp(2.2rem, 5vw, 3.5rem); padding-top: 1.1rem; border-top: 1.5px solid rgba(23, 21, 59, 0.25);
-      display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; color: var(--ink-soft);
-    }
-    .moonband__where strong { color: var(--night); }
+    /* One client voice, beside the numbers */
+    .voice { margin-top: clamp(2rem, 4vw, 3rem); padding-left: 1.2rem; border-left: 3px solid var(--advisory); max-width: 44rem; }
+    .voice blockquote { font: 500 clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem)/1.3 var(--font); letter-spacing: -0.015em; }
+    .voice figcaption { margin-top: 0.55rem; font-size: 0.95rem; color: var(--moon-soft); }
+    .voice figcaption strong { color: var(--moon); }
+
+    /* On-site: four cities, one country */
+    .onsite { position: relative; padding: clamp(4rem, 9vw, 8rem) var(--edge); }
+    .onsite__in { display: grid; gap: clamp(1.4rem, 3vw, 2.2rem); justify-items: start; }
+    .onsite__cities { display: grid; gap: 0.3rem; font: 700 clamp(1.5rem, 1.1rem + 1.5vw, 2.4rem)/1.2 var(--font); letter-spacing: -0.025em; }
+    .onsite__cities li { display: flex; align-items: center; gap: 0.6em; transition: color 0.5s; }
+    .onsite__cities li::before { content: ""; width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--amber); box-shadow: 0 0 18px 4px rgba(255, 182, 92, 0.6); transition: background-color 0.5s, box-shadow 0.5s; }
 
     /* 06 Code & Writing */
     .code__grid {
@@ -1372,9 +1353,12 @@
     .trek .fold, .trek #work, .trek #faq { background: rgba(23, 21, 59, 0.94); }
     .trek .fold[open], .trek #work[open], .trek #faq[open] { background: var(--night); }
     .trek .fold.lineage, .trek .fold.lineage[open] { background: var(--moon); }
-    /* The testimonial rises like the moon's own horizon. */
-    .trek .moonband { border-radius: 50% 50% 0 0 / clamp(3rem, 11vw, 11rem) clamp(3rem, 11vw, 11rem) 0 0; padding-top: clamp(7rem, 15vw, 14rem); }
-    .trek .moonband::before { display: none; }
+    /* The section is tall so scrolling can light the cities one at a time. */
+    .trek .onsite { height: 260vh; padding-block: 0; }
+    .trek .onsite__in { position: sticky; top: 0; height: 100vh; height: 100svh; align-content: center; }
+    .trek .onsite .sh__h { max-width: 9ch; }
+    .trek .onsite__cities li:not(.is-lit) { color: #9C98BE; }
+    .trek .onsite__cities li:not(.is-lit)::before { background: rgba(246, 235, 213, 0.25); box-shadow: none; }
     .trek .contact { margin-top: 40vh; background: linear-gradient(transparent var(--db, 0px), #ffedc3 var(--db, 0px), var(--moon)); }
     .trek .daybreak { background: none; }
     .trek .hudsec { left: auto; right: 1rem; }
@@ -1408,6 +1392,10 @@
       .trek .hudsec { display: none; }
       .trek .sec:not(.fold, .contact) { padding-top: 60svh; }
       .trek .innovisory { overflow: visible; }
+      .trek .onsite { height: 220vh; }
+      .trek .onsite__in { align-content: end; padding-bottom: 2.2rem; gap: 1rem; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); background: linear-gradient(transparent 52%, rgba(23, 21, 59, 0.92) 68%); }
+      .trek .onsite .sh__h { max-width: none; font-size: 2.3rem; }
+      .trek .onsite__cities { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; font-size: 1.2rem; }
       .trek .sec:not(.fold, .contact)::before { content: ""; position: absolute; z-index: -1; inset: 54svh 0 0; background: linear-gradient(transparent, rgba(23, 21, 59, .93) 7rem); }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1740,6 +1728,11 @@
       </div>
       <p class="proof__cite mono">Source: self-reported task-level estimates from AI Innovisory workshop and advisory participants, 2023–2026. Not an independent study.</p>
 
+      <figure class="voice">
+        <blockquote><p>“Peter is completely independent and technology-neutral — no sales pitch, just clear, practical insight.”</p></blockquote>
+        <figcaption><strong>James Lee</strong>, CEO, FIX Eyewear &amp; MD, Beautyspot</figcaption>
+      </figure>
+
       <ol class="rungs-cards" aria-label="The 5-Rung AI Adoption Ladder">
         <li>
           <button type="button" class="rung-card is-active" aria-pressed="true">
@@ -1795,17 +1788,18 @@
       </aside>
     </section>
 
-    <!-- ── MOON BAND: CLIENT VOICE ─────────────────────────────────── -->
-    <section data-parent="proof" class="moonband" aria-label="What clients say">
-      <figure class="moonband__fig">
-        <span class="moonband__mark" aria-hidden="true">“</span>
-        <blockquote>
-          <p>Peter is fantastic … We had Peter in for a one-day workshop, and it’s fair to say minds were blown (in the best possible way). … Importantly, Peter is completely independent and technology-neutral — no sales pitch, just clear, practical insight.</p>
-        </blockquote>
-        <figcaption><strong>James Lee</strong><span>CEO, FIX Eyewear &amp; MD, Beautyspot</span></figcaption>
-      </figure>
-      <p class="moonband__cta"><a class="btn btn--ink" href="#contact">Start a conversation</a></p>
-      <p class="moonband__where"><strong>On-site across Aotearoa</strong> Auckland · Wellington · Christchurch · Queenstown</p>
+    <!-- ── ON-SITE: THE FOUR CITIES LIGHT UP ───────────────────────── -->
+    <section data-parent="proof" class="onsite" id="onsite" aria-labelledby="onsite-h">
+      <div class="onsite__in">
+        <h2 class="sh__h" id="onsite-h">On-site across Aotearoa</h2>
+        <ul class="onsite__cities">
+          <li>Auckland</li>
+          <li>Wellington</li>
+          <li>Christchurch</li>
+          <li>Queenstown</li>
+        </ul>
+        <p><a class="btn btn--cyan" href="#contact">Start a conversation</a></p>
+      </div>
     </section>
 
     <section class="sec stage" id="stage" data-sec="04 / The Classroom" data-hue="sun">
@@ -2886,10 +2880,12 @@ const TREK=(()=>{
       const d=Math.hypot(x+1.5-u,y+1.5-v)+bad*2.2;if(d<bd){bd=d;best=[x,y]}}
     return best};
   const used=[];
-  const STOPS=[["innovisory","hq",175.1,-37.5],["proof","stairs",175.9,-39.9],["stage","theatre",175.7,-40.6],["code","workshop",169.0,-45.5],["about","road",176.2,-38.5]]
-    .map(([id,scene,lon,lat])=>{const p=site(lon,lat,used);used.push(p);return{id,scene,p,el:document.getElementById(id)}});
-  const covered={};STOPS.forEach((s,i)=>{for(let x=0;x<3;x++)for(let y=0;y<3;y++)covered[(s.p[0]+x)+","+(s.p[1]+y)]=i});
-  const front={};STOPS.forEach((s,i)=>{front[(s.p[0]+2)+","+(s.p[1]+2)]=i});
+  const STOPS=[["innovisory","hq",175.1,-37.5],["proof","stairs",175.9,-39.9],["onsite",null],["stage","theatre",175.7,-40.6],["code","workshop",169.0,-45.5],["about","road",176.2,-38.5]]
+    .map(([id,scene,lon,lat])=>{if(!scene)return{id,scene,p:null,el:document.getElementById(id)};const p=site(lon,lat,used);used.push(p);return{id,scene,p,el:document.getElementById(id)}});
+  const SITE=STOPS.findIndex(s=>!s.scene),cityEls=[...STOPS[SITE].el.querySelectorAll("li")],lights=[0,0,0,0];
+  const onsite=()=>cam.leg===SITE+1?smooth(cam.legT):cam.leg===SITE+2?1-smooth(cam.legT):0;
+  const covered={};STOPS.forEach((s,i)=>{if(s.p)for(let x=0;x<3;x++)for(let y=0;y<3;y++)covered[(s.p[0]+x)+","+(s.p[1]+y)]=i});
+  const front={};STOPS.forEach((s,i)=>{if(s.p)front[(s.p[0]+2)+","+(s.p[1]+2)]=i});
   let canvas=cv,c2=main,w=0,h=0,d=1,cam=null,rung=0,shown=false;
   const size=()=>{
     if(mob){
@@ -2906,25 +2902,25 @@ const TREK=(()=>{
     const db=contact.querySelector(".daybreak"),dh=db.offsetHeight,dt2=db.getBoundingClientRect().top;
     const last=whole(.84,.72*dh/h,.5,0);last.sy=dt2+dh*.55;
     const close=mob?w/7.2:Math.min(w/15.5,h/9.2);
-    return[first,...STOPS.map(s=>({A:close*(s.scene==="road"?1.02:1),f:[s.p[0]+1.5,s.p[1]+1.5],sx:w*(mob?.5:.785),sy:h*(mob?.36:s.scene==="hq"?.70:.62)})),last];
+    return[first,...STOPS.map(s=>!s.scene?whole(mob?.94:.5,mob?.42:.74,mob?.5:.715,mob?.34:.53):({A:close*(s.scene==="road"?1.02:1),f:[s.p[0]+1.5,s.p[1]+1.5],sx:w*(mob?.5:.785),sy:h*(mob?.36:s.scene==="hq"?.70:.62)})),last];
   };
   const target=()=>{
     const K2=frames(),n=STOPS.length;let k=K2[0],hop=0,leg=0,legT=0;
     const step=(i,top,run)=>{let t=clamp((h-top)/(h*run));if(reduced)t=t>.5?1:0;const e=smooth(t),q=K2[i];
       if(t<=0)return;leg=i;legT=t;
       k={A:Math.exp(mix(Math.log(k.A),Math.log(q.A),e)),f:[mix(k.f[0],q.f[0],e),mix(k.f[1],q.f[1],e)],sx:mix(k.sx,q.sx,e),sy:mix(k.sy,q.sy,e)};
-      hop=i>1&&i<=n?Math.sin(t*Math.PI):0};
+      hop=i>1&&i<=n&&STOPS[i-1].scene&&STOPS[i-2].scene?Math.sin(t*Math.PI):0};
     STOPS.forEach((s,i)=>step(i+1,s.el.getBoundingClientRect().top,mob?.6:.92));
     step(n+1,contact.getBoundingClientRect().top-h*.4,.5);
-    k={...k,A:k.A*(1-.5*hop),leg,legT};return k};
-  const stand=i=>{const s=STOPS[i];if(s.scene==="stairs")return[s.p[0]+(.8+rung*1.1)*.5,s.p[1]+1.5,1+(1.8+rung*2.4)*.5];return s.scene==="road"?[s.p[0]+1.5,s.p[1]+2.6,1]:s.scene==="theatre"?[s.p[0]+2.35,s.p[1]+2.95,1]:[s.p[0]+.75,s.p[1]+2.95,1]};
+    k={...k,A:k.A*(1-(mob?.22:.5)*hop),sy:k.sy+(mob?h*.2*hop:0),leg,legT};return k};
+  const stand=i=>{const s=STOPS[i];if(!s.scene){const[x,y]=CARDS[1].at;return[x+.5,y+.9,1]}if(s.scene==="stairs")return[s.p[0]+(.8+rung*1.1)*.5,s.p[1]+1.5,1+(1.8+rung*2.4)*.5];return s.scene==="road"?[s.p[0]+1.5,s.p[1]+2.6,1]:s.scene==="theatre"?[s.p[0]+2.35,s.p[1]+2.95,1]:[s.p[0]+.75,s.p[1]+2.95,1]};
   const home=[START[0]+.5,START[1]+.5,1];
   function traveller(k){
     const n=STOPS.length,i=k.leg,e=smooth(k.legT);
     const from=i<=1?home:stand(Math.min(i,n+1)-2),to=i===0?home:i<=n?stand(i-1):[kiwiHome[0]+.5,kiwiHome[1]+.5,1];
     const p=from.map((v,j)=>mix(v,to[j],e)),fly=k.legT>.02&&k.legT<.98?smooth(k.legT/.14)*smooth((1-k.legT)/.14):0;
     return{x:p[0]-.5,y:p[1]-.5,sx:p[0]-.5,sy:p[1]-.5,sz:p[2],mode:fly>.02?"hover":"walk",k:fly,f:(to[0]-to[1])-(from[0]-from[1])>=0?1:-1,route:fly>.02?[[0,0]]:[],trail:[],
-      front:fly<=.02&&i>=1&&i<=n?STOPS[(k.legT>.5||i===1?i:i-1)-1].p[0]+STOPS[(k.legT>.5||i===1?i:i-1)-1].p[1]+4:Math.floor(p[0])+Math.floor(p[1]),fly}}
+      front:fly<=.02&&i>=1&&i<=n&&STOPS[(k.legT>.5||i===1?i:i-1)-1].p?STOPS[(k.legT>.5||i===1?i:i-1)-1].p[0]+STOPS[(k.legT>.5||i===1?i:i-1)-1].p[1]+4:Math.floor(p[0])+Math.floor(p[1]),fly}}
   function person(t){const size=.62,b=P(me.sx+.5,me.sy+.5,me.sz);g.save();g.translate(b[0],b[1]);g.scale(size,size);g.translate(-b[0],-b[1]);
     lamp(t);figure(t);g.restore()}
   function setPiece(i,t){const s=STOPS[i],keep=[ox,oy,a],b=P(s.p[0],s.p[1],1);ox=b[0];oy=b[1];a*=.5;bare=true;g.save();if(cam.leg>STOPS.length)g.globalAlpha=1-smooth(cam.legT/.85);
@@ -2947,9 +2943,29 @@ const TREK=(()=>{
     const drift=p*h*.55;
     for(let i=0;i<STARS.length;i++){const[u,v,r,al]=STARS[i],tw=reduced?al:al*(.78+.22*Math.sin(t*1.8+i)),y=(v*h-drift*(.4+r*.5)+h*3)%h;g.fillStyle=`rgba(246,235,213,${(tw*(1-late*.55)).toFixed(3)})`;g.fillRect(u*w,y,r,r)}
     if(j<1&&!mob){g.save();g.globalAlpha=1-j;g.translate(0,-j*h*.3);drawSkyDetail();g.restore()}}
+  // Dim the country, then light each city as the reader scrolls.
+  function cityLights(t,dt){
+    const o=onsite(),box=STOPS[SITE].el.getBoundingClientRect(),q=-box.top/Math.max(1,box.height-h);
+    cityEls.forEach((el,i)=>{const lit=reduced||q>.06+i*.2;el.classList.toggle("is-lit",lit);lights[i]=reduced?1:lights[i]+((lit?1:0)-lights[i])*(1-Math.exp(-dt*4))});
+    if(o<=.01)return;
+    g.fillStyle=`rgba(14,12,42,${(.5*o).toFixed(3)})`;g.fillRect(0,0,w,h);
+    const spot=i=>P(CARDS[i].at[0]+.5,CARDS[i].at[1]+.5,1),A=spot(0);
+    for(let i=0;i<4;i++){const v=lights[i]*o;if(v<.01)continue;const p=spot(i),R=Math.max(a*5,60)*(.75+.25*lights[i]);
+      if(i){const m=[(A[0]+p[0])/2-a*1.5,Math.min(A[1],p[1])-a*(1.5+i)],e=lights[i];
+        g.save();g.setLineDash([2,7]);g.strokeStyle=`rgba(255,182,92,${(.75*v).toFixed(3)})`;g.lineWidth=1.6;g.beginPath();
+        for(let s=0;s<=30;s++){const u=s/30*e,x=(1-u)*(1-u)*A[0]+2*u*(1-u)*m[0]+u*u*p[0],y=(1-u)*(1-u)*A[1]+2*u*(1-u)*m[1]+u*u*p[1];s?g.lineTo(x,y):g.moveTo(x,y)}
+        g.stroke();g.restore()}
+      g.save();g.globalCompositeOperation="lighter";
+      const G=g.createRadialGradient(p[0],p[1],0,p[0],p[1],R);G.addColorStop(0,`rgba(255,190,105,${(.85*v).toFixed(3)})`);G.addColorStop(.35,`rgba(255,170,85,${(.3*v).toFixed(3)})`);G.addColorStop(1,"rgba(255,170,85,0)");
+      g.fillStyle=G;g.beginPath();g.arc(p[0],p[1],R,0,7);g.fill();
+      const beam=a*6.5*lights[i],B=g.createLinearGradient(0,p[1],0,p[1]-beam);B.addColorStop(0,`rgba(255,214,150,${(.7*v).toFixed(3)})`);B.addColorStop(1,"rgba(255,214,150,0)");
+      g.fillStyle=B;g.fillRect(p[0]-a*.12,p[1]-beam,a*.24,beam);g.restore();
+      const name=cityEls[i].textContent;g.save();g.globalAlpha=v;g.font=`700 ${mob?12:14}px "Familjen Grotesk", sans-serif`;
+      const tw=g.measureText(name).width+20,th=mob?22:26,lx=clamp(p[0]-tw/2,6,w-tw-6),ly=p[1]+a*.9;
+      g.fillStyle="#FFB65C";g.beginPath();g.roundRect(lx,ly,tw,th,th/2);g.fill();g.fillStyle="#17153B";g.textBaseline="middle";g.fillText(name,lx+10,ly+th/2+1);g.restore()}}
   function scrim(j){ // Keeps the text column dark enough to read over any terrain.
-    if(j<=0)return;const late=cam.leg>STOPS.length?1-smooth(cam.legT*1.4):1,k=j*late;if(k<=0)return;
-    const G=mob?g.createLinearGradient(0,h*.5,0,h):g.createLinearGradient(w*.44,0,w*.72,0);
+    if(j<=0)return;const late=cam.leg>STOPS.length?1-smooth(cam.legT*1.4):1,k=j*late*(mob?1:1-onsite());if(k<=0)return;
+    const G=mob?g.createLinearGradient(0,h*.5,0,h):g.createLinearGradient(w*mix(.44,.3,onsite()),0,w*mix(.72,.5,onsite()),0);
     if(mob){G.addColorStop(0,"rgba(23,21,59,0)");G.addColorStop(1,`rgba(23,21,59,${.75*k})`)}
     else{G.addColorStop(0,`rgba(23,21,59,${.93*k})`);G.addColorStop(1,"rgba(23,21,59,0)")}
     g.fillStyle=G;g.fillRect(0,0,w,h)}
@@ -2971,7 +2987,7 @@ const TREK=(()=>{
         me=traveller(cam);
         if(!mob&&a<baseA*1.02&&cam.leg===0||cam.leg>STOPS.length&&cam.legT>.9){const r=a/baseA;g.drawImage(layer,ox-lox*r,oy-loy*r,lw*r,lh*r);person(t)}
         else terrain(t,cam);
-        clouds(t);scrim(j);
+        clouds(t);cityLights(t,dt);scrim(j);
       }finally{[g,a,ox,oy,W,H,me]=keep}
     },
     leave(){shown=false;cam=null}
@@ -3543,7 +3559,7 @@ return {goTo:visit,setActive(i){active=i;updateWeatherLabel();dirty=true},redraw
       // Sections, in page order. Time counts while a section crosses the middle of the viewport.
       const SECTIONS = [
         ["#top", "Hero map"], ["section.ticker", "Ticker"], ["#innovisory", "Innovisory"],
-        ["#work", "Work"], ["#proof", "Proof & ladder"], ["section.moonband", "Testimonials"],
+        ["#work", "Work"], ["#proof", "Proof & ladder"], ["section.onsite", "On-site cities"],
         ["#stage", "Rooms"], ["#code", "Code & writing"], ["#about", "About"],
         ["#faq", "FAQ"], ["#lineage", "GEO graph"], ["#contact", "Contact"]
       ];
