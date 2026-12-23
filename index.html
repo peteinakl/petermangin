@@ -1354,12 +1354,12 @@
     .trek .fold[open], .trek #work[open], .trek #faq[open] { background: var(--night); }
     .trek .fold.lineage, .trek .fold.lineage[open] { background: var(--moon); }
     /* The section is tall so scrolling can light the cities one at a time. */
-    .trek .onsite { height: 260vh; padding-block: 0; }
+    .trek .onsite { height: 165vh; padding-block: 0; }
     .trek .onsite__in { position: sticky; top: 0; height: 100vh; height: 100svh; align-content: center; }
     .trek .onsite .sh__h { max-width: 9ch; }
     .trek .onsite__cities li:not(.is-lit) { color: #9C98BE; }
     .trek .onsite__cities li:not(.is-lit)::before { background: rgba(246, 235, 213, 0.25); box-shadow: none; }
-    .trek .contact { margin-top: 40vh; background: linear-gradient(transparent var(--db, 0px), #ffedc3 var(--db, 0px), var(--moon)); }
+    .trek .contact { margin-top: 12vh; background: linear-gradient(transparent var(--db, 0px), #ffedc3 var(--db, 0px), var(--moon)); }
     .trek .daybreak { background: none; }
     .trek .hudsec { left: auto; right: 1rem; }
 
@@ -1392,8 +1392,9 @@
       .trek .hudsec { display: none; }
       .trek .sec:not(.fold, .contact) { padding-top: 60svh; }
       .trek .innovisory { overflow: visible; }
-      .trek .onsite { height: 220vh; }
+      .trek .onsite { height: 155vh; }
       .trek .onsite__in { align-content: end; padding-bottom: 2.2rem; gap: 1rem; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); background: linear-gradient(transparent 52%, rgba(23, 21, 59, 0.92) 68%); }
+      .trek .onsite__in::after { content: ""; position: absolute; inset: 100% 0 auto; height: 9rem; pointer-events: none; background: linear-gradient(rgba(23, 21, 59, 0.92), transparent); }
       .trek .onsite .sh__h { max-width: none; font-size: 2.3rem; }
       .trek .onsite__cities { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; font-size: 1.2rem; }
       .trek .sec:not(.fold, .contact)::before { content: ""; position: absolute; z-index: -1; inset: 54svh 0 0; background: linear-gradient(transparent, rgba(23, 21, 59, .93) 7rem); }
@@ -2886,7 +2887,7 @@ const TREK=(()=>{
   const onsite=()=>cam.leg===SITE+1?smooth(cam.legT):cam.leg===SITE+2?1-smooth(cam.legT):0;
   const covered={};STOPS.forEach((s,i)=>{if(s.p)for(let x=0;x<3;x++)for(let y=0;y<3;y++)covered[(s.p[0]+x)+","+(s.p[1]+y)]=i});
   const front={};STOPS.forEach((s,i)=>{if(s.p)front[(s.p[0]+2)+","+(s.p[1]+2)]=i});
-  let canvas=cv,c2=main,w=0,h=0,d=1,cam=null,rung=0,shown=false;
+  let canvas=cv,c2=main,w=0,h=0,d=1,cam=null,rung=0,shown=false,land=1;
   const size=()=>{
     if(mob){
       if(canvas===cv){canvas=document.createElement("canvas");canvas.className="trek-canvas";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);c2=canvas.getContext("2d")}
@@ -2946,7 +2947,7 @@ const TREK=(()=>{
   // Dim the country, then light each city as the reader scrolls.
   function cityLights(t,dt){
     const o=onsite(),box=STOPS[SITE].el.getBoundingClientRect(),q=-box.top/Math.max(1,box.height-h);
-    cityEls.forEach((el,i)=>{const lit=reduced||q>.06+i*.2;el.classList.toggle("is-lit",lit);lights[i]=reduced?1:lights[i]+((lit?1:0)-lights[i])*(1-Math.exp(-dt*4))});
+    cityEls.forEach((el,i)=>{const lit=reduced||q>-.3+i*.27;el.classList.toggle("is-lit",lit);lights[i]=reduced?1:lights[i]+((lit?1:0)-lights[i])*(1-Math.exp(-dt*6))});
     if(o<=.01)return;
     g.fillStyle=`rgba(14,12,42,${(.5*o).toFixed(3)})`;g.fillRect(0,0,w,h);
     const spot=i=>P(CARDS[i].at[0]+.5,CARDS[i].at[1]+.5,1),A=spot(0);
@@ -2976,18 +2977,23 @@ const TREK=(()=>{
     draw(t,dt){
       size();const k=target();
       if(!cam||reduced||!shown)cam={...k,f:[...k.f]};
-      else{const e=1-Math.exp(-dt*9);cam.A+=(k.A-cam.A)*e;cam.sx+=(k.sx-cam.sx)*e;cam.sy+=(k.sy-cam.sy)*e;cam.f[0]+=(k.f[0]-cam.f[0])*e;cam.f[1]+=(k.f[1]-cam.f[1])*e;cam.legT=k.leg===cam.leg?cam.legT+(k.legT-cam.legT)*e:(k.leg>cam.leg?0:1);cam.leg=k.leg}
+      else{const e=1-Math.exp(-dt*(k.leg>STOPS.length?22:9));cam.A+=(k.A-cam.A)*e;cam.sx+=(k.sx-cam.sx)*e;cam.sy+=(k.sy-cam.sy)*e;cam.f[0]+=(k.f[0]-cam.f[0])*e;cam.f[1]+=(k.f[1]-cam.f[1])*e;cam.legT=k.leg===cam.leg?cam.legT+(k.legT-cam.legT)*e:(k.leg>cam.leg?0:1);cam.leg=k.leg}
+      // The sunrise canvas draws its own country, so this one is gone before that arrives.
+      const gone=k.leg>STOPS.length&&k.legT>=.98?0:1;land=reduced||!shown?gone:land+(gone-land)*(1-Math.exp(-dt*16));if(Math.abs(gone-land)<.02)land=gone;
       shown=true;
       const goal=window.__activeRung??0;rung=reduced?goal:rung+(goal-rung)*(1-Math.exp(-dt*7));
       const p=clamp(scrollY/Math.max(1,contact.offsetTop-h)),j=clamp((h*.9-STOPS[0].el.getBoundingClientRect().top)/(h*.5));
       const keep=[g,a,ox,oy,W,H,me],baseA=a;
       try{
         g=c2;g.setTransform(d,0,0,d,0,0);W=w;H=h;backdrop(t,p,mob?1:clamp(scrollY/(h*.7)));
+        if(land<=0)return;
         a=cam.A;ox=cam.sx-(cam.f[0]-cam.f[1])*a;oy=cam.sy-(cam.f[0]+cam.f[1])*a/2;
         me=traveller(cam);
         if(!mob&&a<baseA*1.02&&cam.leg===0||cam.leg>STOPS.length&&cam.legT>.9){const r=a/baseA;g.drawImage(layer,ox-lox*r,oy-loy*r,lw*r,lh*r);person(t)}
         else terrain(t,cam);
         clouds(t);cityLights(t,dt);scrim(j);
+        // Fade by painting the sky back over the land, so overlapping shapes never show through.
+        if(land<1){g.save();g.globalAlpha=1-land;backdrop(t,p,1);g.restore()}
       }finally{[g,a,ox,oy,W,H,me]=keep}
     },
     leave(){shown=false;cam=null}
